@@ -2,7 +2,7 @@ from pathlib import Path
 
 import pytest
 
-from glyphsynth import Drawing, Properties, ShapeProperties, TextProperties
+from glyphsynth import Drawing, ImportedSvg, Properties, ShapeProperties, TextProperties
 
 from .conftest import write_drawing
 from .glyphs import CENTER, HALF, ORIGIN, UNIT, BasicDrawing, BasicParams
@@ -279,3 +279,134 @@ def test_load_svg(output_dir: Path):
         drawing.load_svg("<html/>")
 
     write_drawing(output_dir, drawing)
+
+
+def test_load_svg_sources(tmp_path: Path):
+    """
+    Load SVG from each type of source.
+    """
+    path = tmp_path / "image.svg"
+    path.write_text(_SVG)
+
+    for source in (_SVG, _SVG.encode(), path, str(path)):
+        assert Drawing().load_svg(source).size == (200, 100)
+
+
+def test_load_svg_size():
+    """
+    Get size from dimensions if absolute, else from the viewbox if valid.
+    """
+
+    def load(attrs: str) -> ImportedSvg:
+        return Drawing().load_svg(f"<svg {attrs}/>")
+
+    assert load('width="20px" height="1e1"').size == (20, 10)
+    assert load('width="20px" height="1e1"').center == (10, 5)
+    assert load('width="100%" height="100%" viewBox="0 0 30,40"').size == (30, 40)
+
+    # rotated about its center by default
+    rotated = load('width="20" height="10"').rotate(90)
+    assert rotated._element.get_xml().get("transform") == "rotate(90,10.0,5.0)"
+
+    for attrs in ("", 'width="10"', 'viewBox="0 0 30"'):
+        imported = load(attrs)
+        assert imported.size is None
+        assert imported.original_viewbox is None
+        with pytest.raises(ValueError, match="does not have a size"):
+            _ = imported.center
+
+
+def test_load_svg_namespaces():
+    """
+    Remove prefixes of unknown namespaces.
+    """
+    drawing = Drawing()
+    drawing.load_svg(
+        '<svg xmlns:a="https://example.com/a"><g a:key="1" xml:lang="en"/></svg>'
+    )
+    assert '<g key="1" xml:lang="en"' in drawing._drawing.tostring()
+
+
+def test_ellipse():
+    drawing = Drawing(size=(UNIT, UNIT))
+    ellipse = drawing.draw_ellipse(CENTER, (HALF, HALF / 2))
+
+    xml = ellipse._element.get_xml()
+    assert xml.tag == "ellipse"
+    assert (xml.get("cx"), xml.get("cy")) == ("50.0", "50.0")
+    assert (xml.get("rx"), xml.get("ry")) == ("50.0", "25.0")
+
+
+def test_transforms():
+    group = Drawing(size=(UNIT, UNIT)).create_group()
+    group.skew_x(10).skew_y(20).matrix(1, 2, 3, 4, 5, 6)
+
+    assert group._element.get_xml().get("transform") == (
+        "skewX(10) skewY(20) matrix(1,2,3,4,5,6)"
+    )
+
+
+def test_stretch():
+    drawing = Drawing(size=(UNIT, UNIT))
+    image = drawing.draw_image("image.png", size=(80, 40)).stretch()
+    symbol = drawing.create_symbol().viewbox(0, 0, 10, 10)
+
+    assert image._element.get_xml().get("preserveAspectRatio") == "none"
+
+    symbol.stretch()
+    assert symbol._element.get_xml().get("preserveAspectRatio") == "none"
+
+    symbol.fit("right", "bottom")
+    assert symbol._element.get_xml().get("preserveAspectRatio") == "xMaxYMax meet"
+
+
+def test_dasharray():
+    line = Drawing().draw_polyline([ORIGIN, CENTER]).dasharray([5, 2], offset=1)
+
+    xml = line._element.get_xml()
+    assert xml.get("stroke-dasharray") == "5 2"
+    assert xml.get("stroke-dashoffset") == "1"
+
+
+def test_path_push():
+    path = Drawing().draw_path().push("M", 0, 0, "L", 10, 10)
+    assert path._element.get_xml().get("d") == "M 0 0 L 10 10"
+
+
+def test_content_units():
+    """
+    Set the coordinate system of the contents of patterns and masks.
+    """
+    drawing = Drawing(size=(UNIT, UNIT))
+    pattern = drawing.create_pattern((1, 1), content_units="objectBoundingBox")
+    mask = drawing.create_mask(content_units="objectBoundingBox")
+
+    assert pattern._element.get_xml().get("patternContentUnits") == "objectBoundingBox"
+    assert mask._element.get_xml().get("maskContentUnits") == "objectBoundingBox"
+
+
+def test_gradient_inherit():
+    """
+    Inherit colors from another gradient, given as an object or IRI.
+    """
+    drawing = Drawing(size=(UNIT, UNIT))
+    base = drawing.create_linear_gradient(colors=["red", "blue"])
+
+    for inherit in (base, base.iri):
+        gradient = drawing.create_radial_gradient(inherit=inherit)
+        xml = gradient._element.get_xml()
+        assert xml.get("xlink:href") == base.iri
+        assert len(xml) == 0
+
+    assert base.get_paint_server() == f"{base.funciri} none"
+
+
+def test_load_svg_properties():
+    """
+    Override presentation attributes of the outermost element.
+    """
+    imported = Drawing().load_svg(
+        '<svg fill="red" stroke="blue"/>', properties=ShapeProperties(fill="green")
+    )
+    xml = imported._element.get_xml()
+    assert (xml.get("fill"), xml.get("stroke")) == ("green", "blue")

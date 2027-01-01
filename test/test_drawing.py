@@ -2,7 +2,7 @@ from pathlib import Path
 
 from pytest import mark, raises
 
-from glyphsynth import RASTER_SUPPORT, Drawing, Properties
+from glyphsynth import RASTER_SUPPORT, BaseParams, Drawing, Properties
 from glyphsynth.drawing.export import export_drawings
 
 from .conftest import write_drawing
@@ -163,6 +163,34 @@ def test_export(output_dir: Path):
 def test_gradient(output_dir: Path):
     drawing = GradientDrawing()
     write_drawing(output_dir, drawing)
+
+
+def test_params_desc():
+    """
+    Get a description of each type of parameter.
+    """
+
+    class InnerParams(BaseParams):
+        value: float = 1.5
+
+    class OuterParams(BaseParams):
+        cls: type = BasicDrawing
+        inner: InnerParams = InnerParams()
+        items: list[str] = ["a", "b=c"]
+
+    assert OuterParams().desc == ("cls-BasicDrawing__inner-value-1_5__items-a_b~c")
+
+
+def test_size():
+    """
+    Get size and center of drawings with and without a size.
+    """
+    assert Drawing(size=(30, 20)).center == (15, 10)
+
+    drawing = Drawing()
+    assert not drawing.has_size
+    with raises(ValueError, match="does not have a size"):
+        _ = drawing.size
 
 
 def test_properties_subclass():
