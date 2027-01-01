@@ -51,9 +51,9 @@ class BaseGradient[GradientT: svgwrite.gradients._AbstractGradient](
         if all(isinstance(c, str) for c in colors):
             self.add_colors(cast(list[str], colors))
         else:
-            assert all(
-                isinstance(c, StopColor) for c in colors
-            ), f"Invalid or inconsistent types for color list: {colors}"
+            assert all(isinstance(c, StopColor) for c in colors), (
+                f"Invalid or inconsistent types for color list: {colors}"
+            )
             self.add_stop_colors(cast(list[StopColor], colors))
 
 

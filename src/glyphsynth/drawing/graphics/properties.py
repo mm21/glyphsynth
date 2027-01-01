@@ -258,10 +258,8 @@ class Properties(
         super().__init_subclass__()
 
         # ensure user didn't add any invalid properties
-        for field in cls.model_fields.keys():
-            assert (
-                field in Properties.model_fields.keys()
-            ), f"{field} is not a valid property"
+        for field in cls.model_fields:
+            assert field in Properties.model_fields, f"{field} is not a valid property"
 
 
 class ShapeProperties(

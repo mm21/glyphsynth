@@ -9,6 +9,8 @@ from glyphsynth.glyph.glyph import UNIT
 from glyphsynth.lib.array import HArrayDrawing, VArrayDrawing
 from glyphsynth.lib.utils import PaddingDrawing
 
+pytest_plugins = ["pyprojkit.pytest"]
+
 logging.basicConfig(level=logging.INFO)
 
 OUTPUT_PATH = Path(os.getcwd()) / "test" / "__out__"

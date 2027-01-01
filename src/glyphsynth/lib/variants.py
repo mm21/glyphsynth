@@ -3,8 +3,9 @@ Functionality to create glyphs with user-defined parameter variations. For
 visualization, all variants can be represented as a matrix and a set of arrays.
 """
 
+from collections.abc import Generator
 from pathlib import Path
-from typing import Generator, cast
+from typing import cast
 
 from ..drawing import BaseDrawing, BaseParams
 from ..drawing._utils import extract_type_param

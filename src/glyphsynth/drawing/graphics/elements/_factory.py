@@ -69,7 +69,7 @@ class ElementFactory(ABC):
         return Polyline(
             self._glyph,
             self._container,
-            points=[p for p in points],
+            points=list(points),
             **self._get_extra(properties),
         )
 
@@ -81,7 +81,7 @@ class ElementFactory(ABC):
         return Polygon(
             self._glyph,
             self._container,
-            points=[p for p in points],
+            points=list(points),
             **self._get_extra(properties),
         )
 

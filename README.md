@@ -4,31 +4,38 @@
 </p>
 
 # GlyphSynth
-Pythonic vector graphics synthesis toolkit
 
+<!-- pyprojkit-description-start -->
+Pythonic vector graphics synthesis toolkit
+<!-- pyprojkit-description-end -->
+
+<!-- pyprojkit-badges-start -->
 [![Python versions](https://img.shields.io/pypi/pyversions/glyphsynth.svg)](https://pypi.org/project/glyphsynth)
 [![PyPI](https://img.shields.io/pypi/v/glyphsynth?color=%2334D058&label=pypi%20package)](https://pypi.org/project/glyphsynth)
-[![Tests](./badges/tests.svg?dummy=8484744)]()
 [![Coverage](./badges/cov.svg?dummy=8484744)]()
-[![Code style: black](https://img.shields.io/badge/code%20style-black-000000.svg)](https://github.com/psf/black)
+[![Ruff](https://img.shields.io/endpoint?url=https://raw.githubusercontent.com/astral-sh/ruff/main/assets/badge/v2.json)](https://github.com/astral-sh/ruff)
+[![Preflight](https://github.com/mm21/glyphsynth/actions/workflows/pyprojkit-preflight.yml/badge.svg?branch=main)](https://github.com/mm21/glyphsynth/actions/workflows/pyprojkit-preflight.yml)
+[![Release](https://github.com/mm21/glyphsynth/actions/workflows/pyprojkit-release.yml/badge.svg)](https://github.com/mm21/glyphsynth/actions/workflows/pyprojkit-release.yml) <!-- pyprojkit-badges-end -->
 
-- [GlyphSynth](#glyphsynth)
-  - [Motivation](#motivation)
-  - [Getting started](#getting-started)
-  - [Drawing interface](#drawing-interface)
-  - [Exporting](#exporting)
-    - [Programmatically](#programmatically)
-    - [CLI](#cli)
-  - [Examples](#examples)
-    - [Glyphs](#glyphs)
-      - [Runic alphabet](#runic-alphabet)
-      - [GlyphSynth logo](#glyphsynth-logo)
-      - [Letter combination variants](#letter-combination-variants)
-    - [Drawings](#drawings)
-      - [Sunset gradients](#sunset-gradients)
-      - [Multi-square](#multi-square)
-      - [Multi-square fractal](#multi-square-fractal)
-
+<!-- pyprojkit-toc-start max=4 -->
+- [Motivation](#motivation)
+- [Getting started](#getting-started)
+- [Drawing interface](#drawing-interface)
+- [Importing SVGs](#importing-svgs)
+- [Exporting](#exporting)
+  - [Programmatically](#programmatically)
+  - [CLI](#cli)
+- [Examples](#examples)
+  - [Glyphs](#glyphs)
+    - [Runic alphabet](#runic-alphabet)
+    - [GlyphSynth logo](#glyphsynth-logo)
+    - [Letter combination variants](#letter-combination-variants)
+  - [Drawings](#drawings)
+    - [Sunset gradients](#sunset-gradients)
+    - [Multi-square](#multi-square)
+    - [Multi-square fractal](#multi-square-fractal)
+    - [Importing an SVG](#importing-an-svg)
+<!-- pyprojkit-toc-end -->
 
 ## Motivation
 
@@ -60,16 +67,26 @@ In its `draw()` method, a `BaseDrawing` subclass can invoke drawing APIs which c
 
 A simple example of implementing `draw()` to draw a blue square:
 
-<p align="center">
-  <img src="./assets/examples/blue-square.png" alt="Blue square" />
-</p>
+<div align="center">
 
+<!-- pyprojkit-example-start test="test/test_examples.py::test_blue_square" show="image:blue-square.svg" alt="Blue square" -->
+![Blue square](./assets/examples/blue-square.svg)
+
+<!-- pyprojkit-example-end -->
+
+</div>
+
+<!-- pyprojkit-example-start test="test/test_examples.py::test_blue_square" show="code" -->
 ```python
+from pathlib import Path
+
 from glyphsynth import BaseDrawing, BaseParams, ShapeProperties
+
 
 # drawing params
 class MySquareParams(BaseParams):
     color: str
+
 
 # drawing subclass
 class MySquareDrawing(BaseDrawing[MySquareParams]):
@@ -100,19 +117,22 @@ class MySquareDrawing(BaseDrawing[MySquareParams]):
             ),
         )
 
+
 # create drawing instance
 blue_square = MySquareDrawing(
     drawing_id="blue-square", params=MySquareParams(color="blue")
 )
 
-# render as image
-blue_square.export_png(Path("my-drawings"))
+# export as image
+blue_square.export_svg(Path("blue-square.svg"), background="white")
 ```
+<!-- pyprojkit-example-end -->
 
 Equivalently, the same drawing can be constructed from a `Drawing`:
 
+<!-- pyprojkit-example-start test="test/test_examples.py::test_blue_square_drawing" show="code" -->
 ```python
-from glyphsynth import Drawing
+from glyphsynth import Drawing, ShapeProperties
 
 blue_square = Drawing(drawing_id="blue-square", size=(100, 100))
 
@@ -131,11 +151,13 @@ blue_square.draw_polyline(
     ),
 )
 ```
+<!-- pyprojkit-example-end -->
 
 ## Importing SVGs
 
 An existing SVG can be loaded using `load_svg()`, available on drawings and groups. It accepts a file path or SVG markup (`str` or `bytes`). The outermost `<svg>` element is stripped and its contents are placed in a group, so the whole image can be manipulated together:
 
+<!-- pyprojkit-example-start test="test/test_examples.py::test_load_svg" show="code stdout" -->
 ```python
 from pathlib import Path
 
@@ -151,6 +173,11 @@ logo.scale(0.5).rotate(45, center=(50, 50)).translate(20, 20)
 # metadata from the original <svg>
 print(logo.size, logo.original_viewbox)
 ```
+
+```text
+(190.9090909090909, 300.0) (0.0, 0.0, 70.0, 110.0)
+```
+<!-- pyprojkit-example-end -->
 
 The group is positioned so the SVG's `viewBox` origin is at `(0, 0)`, and scaled to its `width`/`height` if both are given and differ from the `viewBox` size. Presentation attributes on the outermost `<svg>`, such as `fill`, are kept on the group.
 
@@ -168,6 +195,7 @@ sudo apt install librsvg2-bin libmagickwand-dev
 
 A drawing can be exported using `BaseDrawing.export()`, `BaseDrawing.export_svg()`, or `BaseDrawing.export_png()`. If a folder is passed as the output path, the drawing's `drawing_id` will be used to derive the filename.
 
+<!-- pyprojkit-example-start test="test/test_examples.py::test_export" show="code" -->
 ```python
 from pathlib import Path
 
@@ -178,9 +206,10 @@ blue_square.export(my_drawings / "blue-square.svg")
 blue_square.export(my_drawings / "blue-square.png")
 
 # export to folder using drawing_id as filename
-blue_square.export_svg(my_drawings) # blue-square.svg
-blue_square.export_png(my_drawings) # blue-square.png
+blue_square.export_svg(my_drawings)  # blue-square.svg
+blue_square.export_png(my_drawings)  # blue-square.png
 ```
+<!-- pyprojkit-example-end -->
 
 ### CLI
 
@@ -208,10 +237,16 @@ Assuming the above code containing the `blue_square` is placed in `my_drawings.p
 
 As part of `glyphsynth.lib`, an alphabet of rune-style glyphs is provided. These are designed to be overlayed and form geometric shapes.
 
-<p align="center">
-  <img src="./assets/examples/runic-alphabet.png" alt="Runic letter matrix" />
-</p>
+<div align="center">
 
+<!-- pyprojkit-example-start test="test/test_examples.py::test_runic_alphabet" show="image:runic-alphabet.svg" alt="Runic letter matrix" -->
+![Runic letter matrix](./assets/examples/runic-alphabet.svg)
+
+<!-- pyprojkit-example-end -->
+
+</div>
+
+<!-- pyprojkit-example-start test="test/test_examples.py::test_runic_alphabet" show="code" -->
 ```python
 from glyphsynth import MatrixDrawing
 from glyphsynth.lib.alphabets.latin.runic import (
@@ -226,29 +261,38 @@ rows: list[list[BaseRunicGlyph]] = [
 ]
 
 # create matrix of letters
-matrix = MatrixDrawing.new(
-    rows, drawing_id="runic-alphabet", spacing=10, padding=10
-)
+matrix = MatrixDrawing.new(rows, drawing_id="runic-alphabet", spacing=10, padding=10)
 ```
+<!-- pyprojkit-example-end -->
 
 #### GlyphSynth logo
 
 This project's logo is formed by combining the runic glyphs `G` and `S`:
 
-<p align="center">
-  <img src="./assets/examples/glyphsynth-logo.svg" alt="Project logo" />
-</p>
+<div align="center">
 
+<!-- pyprojkit-example-start test="test/test_examples.py::test_glyphsynth_logo" show="image:glyphsynth-logo.svg" alt="Project logo" -->
+![Project logo](./assets/examples/glyphsynth-logo.svg)
+
+<!-- pyprojkit-example-end -->
+
+</div>
+
+<!-- pyprojkit-example-start test="test/test_examples.py::test_glyphsynth_logo" show="code" -->
 ```python
 from glyphsynth import Glyph
+from glyphsynth.lib.alphabets.latin.runic import G, S
+
 
 class GlyphSynthLogo(Glyph):
     def draw(self):
         self.draw_glyph(G)
         self.draw_glyph(S, scale=0.5)
 
+
 glyphsynth_logo = GlyphSynthLogo(drawing_id="glyphsynth-logo")
 ```
+<!-- pyprojkit-example-end -->
 
 Note the `S` glyph is scaled by one half, remaining centered in the parent glyph. While its size is reduced, its stroke width is increased accordingly to match the parent glyph.
 
@@ -256,10 +300,16 @@ Note the `S` glyph is scaled by one half, remaining centered in the parent glyph
 
 This illustrates the use of runic letter glyphs to create parameterized geometric designs. Combinations of pairs of letters `A`, `M`, and `Y` are selected for a range of stroke widths, with the second letter being rotated 180 degrees.
 
-<p align="center">
-  <img src="./assets/examples/letter-combination-variants.png" alt="Letter variant matrix" width="300" />
-</p>
+<div align="center">
 
+<!-- pyprojkit-example-start test="test/test_examples.py::test_letter_combination_variants" show="image:letter-combination-variants.svg" alt="Letter variant matrix" width="300" -->
+<img src="./assets/examples/letter-combination-variants.svg" alt="Letter variant matrix" width="300">
+
+<!-- pyprojkit-example-end -->
+
+</div>
+
+<!-- pyprojkit-example-start test="test/test_examples.py::test_letter_combination_variants" show="code" part="glyph" -->
 ```python
 from glyphsynth.glyph import UNIT, BaseGlyph, GlyphParams
 from glyphsynth.lib.alphabets.latin.runic import A, M, Y
@@ -270,9 +320,11 @@ LETTERS = [A, M, Y]
 # stroke widths (in percents) to iterate over
 STROKE_PCTS = [2.5, 5, 7.5]
 
+
 class LetterComboParams(GlyphParams):
     letter1: type[BaseGlyph]
     letter2: type[BaseGlyph]
+
 
 class LetterComboGlyph(BaseGlyph[LetterComboParams]):
     def draw(self):
@@ -280,14 +332,17 @@ class LetterComboGlyph(BaseGlyph[LetterComboParams]):
         self.draw_glyph(self.params.letter1)
         self.draw_glyph(self.params.letter2).rotate(180)
 ```
+<!-- pyprojkit-example-end -->
 
 A subclass of `BaseVariantFactory` can be used as a convenience for generating variants:
 
+<!-- pyprojkit-example-start test="test/test_examples.py::test_letter_combination_variants" show="code" part="factory" -->
 ```python
 import itertools
-from typing import Generator
+from collections.abc import Generator
 
 from glyphsynth.lib.variants import BaseVariantFactory
+
 
 # factory to produce variants of LetterComboGlyph with different params
 class LetterVariantFactory(BaseVariantFactory[LetterComboGlyph]):
@@ -307,6 +362,7 @@ class LetterVariantFactory(BaseVariantFactory[LetterComboGlyph]):
                 letter2=letter2,
             )
 ```
+<!-- pyprojkit-example-end -->
 
 The fully-qualified class name of `LetterVariantFactory` can be passed as an argument to `glyphsynth-export`. This will result in a folder structure containing each variant individually, as well as the variant matrix and each individual row/column.
 
@@ -318,29 +374,34 @@ The following examples illustrate the use of the generic drawing capability deve
 
 This illustrates the use of gradients and drawing composition to create a simple ocean sunset scene.
 
-<p align="center">
-  <img src="./assets/examples/sunset-gradients.png" alt="Sunset gradients" />
-</p>
+<div align="center">
 
+<!-- pyprojkit-example-start test="test/test_examples.py::test_sunset_gradients" show="image:sunset-gradients.svg" alt="Sunset gradients" -->
+![Sunset gradients](./assets/examples/sunset-gradients.svg)
+
+<!-- pyprojkit-example-end -->
+
+</div>
+
+<!-- pyprojkit-example-start test="test/test_examples.py::test_sunset_gradients" show="code" -->
 ```python
 from glyphsynth import BaseDrawing, BaseParams, StopColor
 
 WIDTH = 800
 HEIGHT = 600
 
+
 class BackgroundParams(BaseParams):
     sky_colors: list[str]
     water_colors: list[str]
+
 
 class BackgroundDrawing(BaseDrawing[BackgroundParams]):
     canonical_size = (WIDTH, HEIGHT)
 
     def draw(self):
         sky_insert, sky_size = (0.0, 0.0), (self.width, self.center_y)
-        water_insert, water_size = (0.0, self.center_y), (
-            self.width,
-            self.center_y,
-        )
+        water_insert, water_size = (0.0, self.center_y), (self.width, self.center_y)
 
         # draw sky
         self.draw_rect(sky_insert, sky_size).fill(
@@ -360,9 +421,11 @@ class BackgroundDrawing(BaseDrawing[BackgroundParams]):
             )
         )
 
+
 class SunParams(BaseParams):
     colors: list[StopColor]
     focal_scale: float
+
 
 class SunDrawing(BaseDrawing[SunParams]):
     canonical_size = (WIDTH, HEIGHT / 2)
@@ -382,9 +445,11 @@ class SunDrawing(BaseDrawing[SunParams]):
             )
         )
 
+
 class SceneParams(BaseParams):
     background_params: BackgroundParams
     sun_params: SunParams
+
 
 class SunsetDrawing(BaseDrawing[SceneParams]):
     canonical_size = (WIDTH, HEIGHT)
@@ -410,6 +475,7 @@ class SunsetDrawing(BaseDrawing[SceneParams]):
             insert=(0, self.center_y),
         )
 
+
 sunset = SunsetDrawing(
     drawing_id="sunset-gradients",
     params=SceneParams(
@@ -428,15 +494,22 @@ sunset = SunsetDrawing(
     ),
 )
 ```
+<!-- pyprojkit-example-end -->
 
 #### Multi-square
 
 This drawing is composed of 4 nested squares, each with a color parameter.
 
-<p align="center">
-  <img src="./assets/examples/multi-square.png" alt="Multi-square" width="300" />
-</p>
+<div align="center">
 
+<!-- pyprojkit-example-start test="test/test_examples.py::test_multi_square" show="image:multi-square.svg" alt="Multi-square" width="300" -->
+<img src="./assets/examples/multi-square.svg" alt="Multi-square" width="300">
+
+<!-- pyprojkit-example-end -->
+
+</div>
+
+<!-- pyprojkit-example-start test="test/test_examples.py::test_multi_square" show="code" part="square" -->
 ```python
 from glyphsynth import BaseDrawing, BaseParams, ShapeProperties
 
@@ -447,12 +520,14 @@ HALF = UNIT / 2
 UNIT_SIZE: tuple[float, float] = (UNIT, UNIT)
 ORIGIN: tuple[float, float] = (ZERO, ZERO)
 
+
 # multi-square parameters
 class MultiSquareParams(BaseParams):
     color_upper_left: str
     color_upper_right: str
     color_lower_left: str
     color_lower_right: str
+
 
 # multi-square drawing class
 class MultiSquareDrawing(BaseDrawing[MultiSquareParams]):
@@ -490,6 +565,7 @@ class MultiSquareDrawing(BaseDrawing[MultiSquareParams]):
             properties=ShapeProperties(fill=self.params.color_lower_right),
         )
 
+
 # create parameters
 multi_square_params = MultiSquareParams(
     color_upper_left="rgb(250, 50, 0)",
@@ -499,35 +575,40 @@ multi_square_params = MultiSquareParams(
 )
 
 # create drawing
-multi_square = MultiSquareDrawing(
-    drawing_id="multi-square", params=multi_square_params
-)
+multi_square = MultiSquareDrawing(drawing_id="multi-square", params=multi_square_params)
 ```
+<!-- pyprojkit-example-end -->
 
 #### Multi-square fractal
 
 This drawing nests a multi-square drawing recursively up to a certain depth.
 
-<p align="center">
-  <img src="./assets/examples/multi-square-fractal.png" alt="Multi-square fractal" width="300" />
-</p>
+<div align="center">
 
+<!-- pyprojkit-example-start test="test/test_examples.py::test_multi_square" show="image:multi-square-fractal.svg" alt="Multi-square fractal" width="300" -->
+<img src="./assets/examples/multi-square-fractal.svg" alt="Multi-square fractal" width="300">
+
+<!-- pyprojkit-example-end -->
+
+</div>
+
+<!-- pyprojkit-example-start test="test/test_examples.py::test_multi_square" show="code" part="fractal" -->
 ```python
 # maximum recursion depth for creating fractal
 FRACTAL_DEPTH = 10
 
+
 class SquareFractalParams(BaseParams):
     square_params: MultiSquareParams
     depth: int = FRACTAL_DEPTH
+
 
 class SquareFractalDrawing(BaseDrawing[SquareFractalParams]):
     canonical_size = UNIT_SIZE
 
     def draw(self):
         # draw square
-        self.insert_drawing(
-            MultiSquareDrawing(params=self.params.square_params)
-        )
+        self.insert_drawing(MultiSquareDrawing(params=self.params.square_params))
 
         if self.params.depth > 1:
             # draw another fractal drawing, half the size and rotated 90 degrees
@@ -536,28 +617,34 @@ class SquareFractalDrawing(BaseDrawing[SquareFractalParams]):
                 square_params=self.params.square_params,
                 depth=self.params.depth - 1,
             )
-            child_drawing = SquareFractalDrawing(
-                params=child_params, size=(HALF, HALF)
-            )
+            child_drawing = SquareFractalDrawing(params=child_params, size=(HALF, HALF))
 
             # rotate and insert in center
             child_drawing.rotate(90.0)
             self.insert_drawing(child_drawing, insert=(HALF / 2, HALF / 2))
+
 
 multi_square_fractal = SquareFractalDrawing(
     drawing_id="multi-square-fractal",
     params=SquareFractalParams(square_params=multi_square_params),
 )
 ```
+<!-- pyprojkit-example-end -->
 
 #### Importing an SVG
 
 An existing SVG can be loaded using `load_svg()`, which strips the outermost `<svg>` and places the contents in a group. Here the project logo is loaded 3 times and each copy transformed as a whole.
 
-<p align="center">
-  <img src="./assets/examples/imported-svg.png" alt="Imported SVG" width="450" />
-</p>
+<div align="center">
 
+<!-- pyprojkit-example-start test="test/test_examples.py::test_imported_svg" show="image:imported-svg.svg" alt="Imported SVG" width="450" -->
+<img src="./assets/examples/imported-svg.svg" alt="Imported SVG" width="450">
+
+<!-- pyprojkit-example-end -->
+
+</div>
+
+<!-- pyprojkit-example-start test="test/test_examples.py::test_imported_svg" show="code" -->
 ```python
 from pathlib import Path
 
@@ -574,8 +661,7 @@ logo = drawing.load_svg(logo_path)
 logo.translate(30, 20).scale(0.5)
 
 # load again, also rotating about the center of the logo
-drawing.load_svg(logo_path).translate(250, 20).scale(0.5).rotate(
-    30, center=logo.center
-)
+drawing.load_svg(logo_path).translate(250, 20).scale(0.5).rotate(30, center=logo.center)
 drawing.load_svg(logo_path).translate(450, 20).scale(0.25)
 ```
+<!-- pyprojkit-example-end -->

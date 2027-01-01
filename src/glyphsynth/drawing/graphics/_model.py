@@ -5,7 +5,8 @@ values.
 
 from __future__ import annotations
 
-from typing import Any, Iterable, Self
+from collections.abc import Iterable
+from typing import Any, Self
 
 from pydantic import BaseModel
 
@@ -30,7 +31,7 @@ class BaseFieldsModel(BaseModel):
     def _get_values(self, field_filter: Iterable[str] | None = None) -> dict[str, Any]:
         values: dict[str, Any] = {}
 
-        for field in type(self).model_fields.keys():
+        for field in type(self).model_fields:
             # handle filter if provided
             if field_filter is not None and field not in field_filter:
                 continue

@@ -1,11 +1,16 @@
-from pathlib import Path
+"""
+Examples shown in the README: see the `pyprojkit-example-*` markers there.
+"""
 
-from glyphsynth import PaddingDrawing
+from pytest import Config, mark, skip
 
-from .conftest import write_drawing
+from glyphsynth import RASTER_SUPPORT
 
 
-def test_blue_square(output_dir: Path):
+@mark.example
+def test_blue_square():
+    from pathlib import Path
+
     from glyphsynth import BaseDrawing, BaseParams, ShapeProperties
 
     # drawing params
@@ -42,13 +47,17 @@ def test_blue_square(output_dir: Path):
             )
 
     # create drawing instance
-    blue_square: BaseDrawing = MySquareDrawing(
+    blue_square = MySquareDrawing(
         drawing_id="blue-square", params=MySquareParams(color="blue")
     )
 
-    write_drawing(output_dir, blue_square)
+    # export as image
+    blue_square.export_svg(Path("blue-square.svg"), background="white")
 
-    from glyphsynth import Drawing
+
+@mark.example
+def test_blue_square_drawing():
+    from glyphsynth import Drawing, ShapeProperties
 
     blue_square = Drawing(drawing_id="blue-square", size=(100, 100))
 
@@ -67,10 +76,77 @@ def test_blue_square(output_dir: Path):
         ),
     )
 
-    write_drawing(output_dir / "blue-square-2", blue_square)
+    # example: off
+    from pathlib import Path
+
+    blue_square.export_svg(Path("blue-square.svg"))
+    svg = Path("blue-square.svg").read_text()
+    assert svg.count("<rect ") == svg.count("<polyline ") == 1
 
 
-def test_runic_alphabet(output_dir: Path):
+@mark.example
+def test_load_svg(pytestconfig: Config):
+    # example: off
+    import shutil
+
+    shutil.copy(pytestconfig.rootpath / "assets/logo-light.svg", "logo.svg")
+
+    # example: on
+    from pathlib import Path
+
+    from glyphsynth import Drawing
+
+    drawing = Drawing(size=(200, 200))
+
+    logo = drawing.load_svg(Path("logo.svg"))
+
+    # the returned group supports the usual transform and presentation APIs
+    logo.scale(0.5).rotate(45, center=(50, 50)).translate(20, 20)
+
+    # metadata from the original <svg>
+    print(logo.size, logo.original_viewbox)
+
+
+@mark.example
+def test_export():
+    # example: off
+    if not RASTER_SUPPORT:
+        skip("Rasterizing not supported")
+
+    from glyphsynth import Drawing
+
+    blue_square = Drawing(drawing_id="blue-square", size=(100, 100))
+
+    # example: on
+    from pathlib import Path
+
+    my_drawings = Path("my-drawings")
+
+    # export to specific file, format auto-detected
+    blue_square.export(my_drawings / "blue-square.svg")
+    blue_square.export(my_drawings / "blue-square.png")
+
+    # example: off
+    def pop_files() -> set[str]:
+        files = list(my_drawings.iterdir())
+        for file in files:
+            assert file.stat().st_size
+            file.unlink()
+        return {file.name for file in files}
+
+    assert pop_files() == {"blue-square.svg", "blue-square.png"}
+
+    # example: on
+    # export to folder using drawing_id as filename
+    blue_square.export_svg(my_drawings)  # blue-square.svg
+    blue_square.export_png(my_drawings)  # blue-square.png
+
+    # example: off
+    assert pop_files() == {"blue-square.svg", "blue-square.png"}
+
+
+@mark.example
+def test_runic_alphabet():
     from glyphsynth import MatrixDrawing
     from glyphsynth.lib.alphabets.latin.runic import (
         LETTER_CLASSES,
@@ -88,21 +164,37 @@ def test_runic_alphabet(output_dir: Path):
         rows, drawing_id="runic-alphabet", spacing=10, padding=10
     )
 
-    write_drawing(output_dir, matrix, scale=2, background="#ffffff")
+    # example: off
+    from pathlib import Path
+
+    matrix.export_svg(Path("runic-alphabet.svg"), background="#ffffff")
 
 
-def test_glyphsynth_logo(output_dir: Path):
-    from glyphsynth.lib.logo import GlyphSynthLogo
+@mark.example
+def test_glyphsynth_logo():
+    from glyphsynth import Glyph
+    from glyphsynth.lib.alphabets.latin.runic import G, S
+
+    class GlyphSynthLogo(Glyph):
+        def draw(self):
+            self.draw_glyph(G)
+            self.draw_glyph(S, scale=0.5)
 
     glyphsynth_logo = GlyphSynthLogo(drawing_id="glyphsynth-logo")
 
-    padded = PaddingDrawing.new(
-        glyphsynth_logo, drawing_id="glyphsynth-logo-pad", padding=10
+    # example: off
+    from pathlib import Path
+
+    from glyphsynth import PaddingDrawing
+
+    PaddingDrawing.new(glyphsynth_logo, padding=10).export_svg(
+        Path("glyphsynth-logo.svg"), background="#ffffff"
     )
-    write_drawing(output_dir, padded, background="#ffffff")
 
 
-def test_letter_combination_variants(output_dir: Path):
+@mark.example
+def test_letter_combination_variants():
+    # example: part glyph
     from glyphsynth.glyph import UNIT, BaseGlyph, GlyphParams
     from glyphsynth.lib.alphabets.latin.runic import A, M, Y
 
@@ -122,8 +214,9 @@ def test_letter_combination_variants(output_dir: Path):
             self.draw_glyph(self.params.letter1)
             self.draw_glyph(self.params.letter2).rotate(180)
 
+    # example: part factory
     import itertools
-    from typing import Generator
+    from collections.abc import Generator
 
     from glyphsynth.lib.variants import BaseVariantFactory
 
@@ -145,11 +238,22 @@ def test_letter_combination_variants(output_dir: Path):
                     letter2=letter2,
                 )
 
-    for spec in LetterVariantFactory():
-        write_drawing(output_dir / spec.path, spec.drawing, scale=2)
+    # example: off
+    from pathlib import Path
+
+    specs = {
+        spec.path / f"{spec.drawing.drawing_id}": spec.drawing
+        for spec in LetterVariantFactory()
+    }
+    assert len(specs) == 27 + 9 + 3 + 1  # variants, rows, columns, matrix
+
+    specs[Path("variants/matrix/matrix")].export_svg(
+        Path("letter-combination-variants.svg"), background="#ffffff"
+    )
 
 
-def test_sunset_gradients(output_dir: Path):
+@mark.example
+def test_sunset_gradients():
     from glyphsynth import BaseDrawing, BaseParams, StopColor
 
     WIDTH = 800
@@ -164,10 +268,7 @@ def test_sunset_gradients(output_dir: Path):
 
         def draw(self):
             sky_insert, sky_size = (0.0, 0.0), (self.width, self.center_y)
-            water_insert, water_size = (0.0, self.center_y), (
-                self.width,
-                self.center_y,
-            )
+            water_insert, water_size = (0.0, self.center_y), (self.width, self.center_y)
 
             # draw sky
             self.draw_rect(sky_insert, sky_size).fill(
@@ -255,13 +356,15 @@ def test_sunset_gradients(output_dir: Path):
         ),
     )
 
-    write_drawing(output_dir, sunset, scale=2)
+    # example: off
+    from pathlib import Path
 
-    for nested in sunset._nested_glyphs:
-        write_drawing(output_dir, nested)
+    sunset.export_svg(Path("sunset-gradients.svg"))
 
 
-def test_multi_square(output_dir: Path):
+@mark.example
+def test_multi_square():
+    # example: part square
     from glyphsynth import BaseDrawing, BaseParams, ShapeProperties
 
     # definitions
@@ -327,8 +430,13 @@ def test_multi_square(output_dir: Path):
         drawing_id="multi-square", params=multi_square_params
     )
 
-    write_drawing(output_dir, multi_square)
+    # example: off
+    from pathlib import Path
 
+    multi_square.export_svg(Path("multi-square.svg"))
+
+    # example: part fractal
+    # example: on
     # maximum recursion depth for creating fractal
     FRACTAL_DEPTH = 10
 
@@ -363,16 +471,26 @@ def test_multi_square(output_dir: Path):
         params=SquareFractalParams(square_params=multi_square_params),
     )
 
-    write_drawing(output_dir, multi_square_fractal)
+    # example: off
+    multi_square_fractal.export_svg(Path("multi-square-fractal.svg"))
 
 
-def test_imported_svg(output_dir: Path):
+@mark.example
+def test_imported_svg(pytestconfig: Config):
+    # example: off
+    import shutil
+
+    shutil.copy(pytestconfig.rootpath / "assets/logo-light.svg", "logo.svg")
+
+    # example: on
+    from pathlib import Path
+
     from glyphsynth import Drawing
 
     drawing = Drawing(drawing_id="imported-svg", size=(600, 190))
 
     # load existing svg: the outermost <svg> is stripped, contents placed in a group
-    logo_path = Path("assets/logo-light.svg")
+    logo_path = Path("logo.svg")
     logo = drawing.load_svg(logo_path)
 
     # transform the group as a whole: transforms apply outermost-first, so
@@ -385,4 +503,5 @@ def test_imported_svg(output_dir: Path):
     )
     drawing.load_svg(logo_path).translate(450, 20).scale(0.25)
 
-    write_drawing(output_dir, drawing, background="#ffffff")
+    # example: off
+    drawing.export_svg(Path("imported-svg.svg"), background="#ffffff")

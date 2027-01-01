@@ -8,7 +8,7 @@ __all__ = [
     "LETTERS",
 ]
 
-LETTERS: list[str] = [l for l in string.ascii_uppercase]
+LETTERS: list[str] = list(string.ascii_uppercase)
 """
 List of letters A-Z.
 """

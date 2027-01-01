@@ -2,13 +2,15 @@
 Export functionality, wrapped by CLI and can be used programmatically.
 """
 
+import contextlib
 import importlib
 import logging
 import os
+from collections.abc import Callable, Iterable
 from dataclasses import dataclass
 from pathlib import Path
 from types import ModuleType
-from typing import Any, Callable, Iterable, cast
+from typing import Any, cast
 
 from .drawing import BaseDrawing
 
@@ -23,9 +25,9 @@ Represents a drawing to be exported. If a BaseDrawing subclass or instance is
 provided, an ExportSpec is automatically created using the output path.
 """
 
-type DrawingSpecType = DrawingObjType | Iterable[DrawingSpecType] | Callable[
-    [], DrawingSpecType
-]
+type DrawingSpecType = (
+    DrawingObjType | Iterable[DrawingSpecType] | Callable[[], DrawingSpecType]
+)
 """
 Recursive type to represent an object which can be handled by exporter.
 """
@@ -220,19 +222,15 @@ def _import_all(module: ModuleType) -> list[Any]:
     all_: list[str] | None = None
     objs: list[Any] = []
 
-    try:
+    with contextlib.suppress(AttributeError):
         all_ = module.__all__
-    except AttributeError:
-        pass
 
     assert all_ is not None, f"Module does not have attribute __all__: {module}"
 
     for attr in all_:
         obj: Any | None = None
-        try:
+        with contextlib.suppress(AttributeError):
             obj = getattr(module, attr)
-        except AttributeError:
-            pass
 
         assert obj is not None, f"Failed to import {attr} from {module}"
         objs.append(obj)

@@ -1,5 +1,5 @@
 from abc import ABC
-from typing import Sequence
+from collections.abc import Sequence
 
 from ..drawing import BaseDrawing
 
