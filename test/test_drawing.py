@@ -163,3 +163,19 @@ def test_export(output_dir: Path):
 def test_gradient(output_dir: Path):
     drawing = GradientDrawing()
     write_drawing(output_dir, drawing)
+
+
+def test_properties_subclass():
+    """
+    Subclass properties to change defaults, but not to add properties.
+    """
+
+    class RedProperties(Properties):
+        fill: str | None = "red"
+
+    assert RedProperties().fill == "red"
+
+    with raises(AssertionError, match="invalid is not a valid property"):
+
+        class InvalidProperties(Properties):
+            invalid: str | None = None

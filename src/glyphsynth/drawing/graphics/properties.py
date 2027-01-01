@@ -1,6 +1,6 @@
 from __future__ import annotations
 
-from typing import Literal
+from typing import Any, Literal
 
 from ._model import BaseFieldsModel
 
@@ -254,8 +254,9 @@ class Properties(
     <https://www.w3.org/TR/SVG11/styling.html#SVGStylingProperties>
     """
 
-    def __init_subclass__(cls):
-        super().__init_subclass__()
+    @classmethod
+    def __pydantic_init_subclass__(cls, **kwargs: Any):
+        super().__pydantic_init_subclass__(**kwargs)
 
         # ensure user didn't add any invalid properties
         for field in cls.model_fields:
