@@ -41,6 +41,8 @@ Generated in `.github/workflows` from `ProjectConfig.github`; don't edit them by
 - `pyprojkit-preflight.yml`: runs `uv run doit preflight --check` upon push to `main` and for pull requests. Run the same command locally to reproduce a failure, or without `--check` to fix files in place. It also fails if committed badges are out of date: run `uv run doit badges` after changing tests or coverage.
 - `pyprojkit-release.yml`: makes a release; see below.
 
+If jobs need native dependencies, e.g. libraries or command-line tools, list their Debian packages in `GitHubConfig.apt_packages`. For any other setup, add GitHub Actions steps to `GitHubConfig.setup_steps`. Don't override `steps` for these, as that replaces all steps of a job, including those updated along with pyprojkit. Setup steps also run in the release job, with its permission to publish, so pin third-party actions by commit.
+
 ## Initial repo setup
 
 One-time setup of the GitHub repository, which requires admin access to it. These change the repository's settings, so only run them when the user asks:
