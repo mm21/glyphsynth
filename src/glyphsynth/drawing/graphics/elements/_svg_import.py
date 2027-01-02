@@ -60,9 +60,7 @@ def parse(source: str | bytes | Path) -> ET.Element:
     """
     if isinstance(source, Path):
         root = ET.parse(source).getroot()
-    elif isinstance(source, bytes):
-        root = ET.fromstring(source)
-    elif source.lstrip().startswith("<"):
+    elif isinstance(source, bytes) or source.lstrip().startswith("<"):
         root = ET.fromstring(source)
     else:
         root = ET.parse(Path(source)).getroot()

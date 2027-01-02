@@ -2,7 +2,7 @@
 
 [project]
 authors = [
-  {name = "mm21", email = "mm21.dev@gmail.com"}
+  { name = "mm21", email = "mm21.dev@gmail.com" }
 ]
 classifiers = [
   "Development Status :: 3 - Alpha",
@@ -22,7 +22,7 @@ dependencies = [
   "svgwrite>=1.4.3,<2",
   "typer>=0.15.0,<0.16"
 ]
-description = "Pythonic vector graphics synthesis toolkit"
+description = "Pythonic vector graphics synthesis toolkit"  # pyprojkit-managed
 license = "MIT"
 license-files = ["LICENSE"]
 name = "glyphsynth"
@@ -38,28 +38,12 @@ homepage = "https://github.com/mm21/glyphsynth"
 
 [dependency-groups]
 dev = [
-  "pyprojkit[all]>=0.9.0,<0.10.0",
-  "sphinx>=7.2.6,<8",
-  "sphinxcontrib-typer>=0.1.4,<0.2"
+  "pyprojkit[all]>=0.11.1,<0.12.0"
 ]
 
 [build-system]
 build-backend = "uv_build"  # pyprojkit-tracked
-requires = ["uv_build>=0.13.5,<0.14.0"]  # pyprojkit-tracked
-
-[tool.autoflake]
-in_place = true  # pyprojkit-managed
-recursive = true  # pyprojkit-managed
-remove-all-unused-imports = true  # pyprojkit-managed
-remove-unused-variables = true  # pyprojkit-managed
-
-[tool.black]
-quiet = true  # pyprojkit-managed
-target-version = [
-  "py312",
-  "py313",
-  "py314"
-]  # pyprojkit-managed
+requires = ["uv_build>=0.14.0,<0.15.0"]  # pyprojkit-tracked
 
 [tool.coverage.report]
 exclude_lines = [
@@ -80,10 +64,6 @@ summary-on-own-line = true  # pyprojkit-managed
 dep_file = "__cache__/.doit.db"  # pyprojkit-managed
 verbosity = 2  # pyprojkit-managed
 
-[tool.isort]
-profile = "black"  # pyprojkit-managed
-quiet = true  # pyprojkit-managed
-
 [tool.mypy]
 check_untyped_defs = true  # pyprojkit-managed
 python_version = "3.12"  # pyprojkit-managed
@@ -99,10 +79,27 @@ envdir = "__cache__/nox"  # pyprojkit-managed
 [tool.pyright]
 pythonVersion = "3.12"  # pyprojkit-managed
 
-[tool.pytest.ini_options]
-addopts = "--import-mode=importlib -s -v -rA"  # pyprojkit-managed
+[tool.pytest]
+addopts = [
+  "--import-mode=importlib",
+  "-v",
+  "-rap"
+]  # pyprojkit-managed
 cache_dir = "__cache__/pytest"  # pyprojkit-managed
 testpaths = ["test"]  # pyprojkit-managed
+
+[tool.ruff]
+cache-dir = "__cache__/ruff"  # pyprojkit-managed
+
+[tool.ruff.lint]
+select = [
+  "I",
+  "F",
+  "UP",
+  "B",
+  "C4",
+  "SIM"
+]  # pyprojkit-managed
 
 [tool.tomlsort]
 sort_first = [

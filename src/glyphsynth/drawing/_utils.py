@@ -10,7 +10,7 @@ def extract_type_param(cls: type, param_cls: type) -> type | None:
 
     # get via attribute lookup rather than types.get_original_bases() so that it's
     # inherited from the nearest generic ancestor if not defined on cls
-    orig_bases = getattr(cls, "__orig_bases__")
+    orig_bases = getattr(cls, "__orig_bases__")  # noqa: B009
     assert len(orig_bases)
 
     args = get_args(orig_bases[0])

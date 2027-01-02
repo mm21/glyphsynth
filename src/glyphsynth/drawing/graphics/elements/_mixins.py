@@ -36,9 +36,7 @@ class BaseWrapperMixin[T]:
 class ViewBoxMixin[T: svgwrite.mixins.ViewBox](BaseWrapperMixin[T]):
     def viewbox(self, min_x: float, min_y: float, width: float, height: float) -> Self:
         # svgwrite stubs declare int, but floats are valid
-        self._mixin_obj.viewbox(
-            min_x, min_y, width, height  # pyright: ignore[reportArgumentType]
-        )
+        self._mixin_obj.viewbox(min_x, min_y, width, height)  # pyright: ignore[reportArgumentType]
         return self
 
     def stretch(self) -> Self:
@@ -66,9 +64,8 @@ class TransformMixin[T: svgwrite.mixins.Transform](BaseWrapperMixin[T]):
         center: tuple[float | int, float | int] | None = None,
     ) -> Self:
         # set center if none was provided and we have a size
-        if center is None:
-            if (size := self._mixin_size) is not None:
-                center = (size[0] / 2, size[1] / 2)
+        if center is None and (size := self._mixin_size) is not None:
+            center = (size[0] / 2, size[1] / 2)
 
         self._mixin_obj.rotate(angle, center=center)
         return self

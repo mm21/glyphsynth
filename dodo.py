@@ -1,31 +1,40 @@
 from pathlib import Path
 
+import pyprojkit
 from doit.task import Task
-from pyprojkit import TaskFactory
 
-globals().update(TaskFactory().create_all_tasks())
+__all__ = [
+    # pyprojkit-all-start
+    "task_sync",
+    "task_init",
+    "task_format",
+    "task_analysis",
+    "task_examples",
+    "task_test",
+    "task_badges",
+    "task_preflight",
+    "task_publish",
+    "task_release",
+    # pyprojkit-all-end
+    "task_logo",
+]
 
-TEST_OUT_PATH = Path("test/__out__")
+# pyprojkit-tasks-start
+factory = pyprojkit.TaskFactory()
+task_sync = factory.create_sync_task()
+task_init = factory.create_init_task()
+task_format = factory.create_format_task()
+task_analysis = factory.create_analysis_task()
+task_examples = factory.create_examples_task()
+task_test = factory.create_test_task()
+task_badges = factory.create_badges_task()
+task_preflight = factory.create_preflight_task()
+task_publish = factory.create_publish_task()
+task_release = factory.create_release_task()
+# pyprojkit-tasks-end
 
 ASSETS_PATH = Path("assets")
 LOGO_HEIGHT = 300
-
-EXAMPLES_PATH = ASSETS_PATH / "examples"
-EXAMPLES: list[str | tuple[str, str]] = [
-    "test_blue_square/blue-square.png",
-    "test_runic_alphabet/runic-alphabet.png",
-    ("test_glyphsynth_logo/glyphsynth-logo-pad.svg", "glyphsynth-logo.svg"),
-    (
-        "test_letter_combination_variants/variants/matrix/matrix.png",
-        "letter-combination-variants.png",
-    ),
-    "test_sunset_gradients/sunset-gradients.png",
-    "test_multi_square/multi-square.png",
-    "test_multi_square/multi-square-fractal.png",
-]
-"""
-List of examples to copy from test output to examples folder.
-"""
 
 
 def task_logo() -> Task:
@@ -54,26 +63,4 @@ def task_logo() -> Task:
         targets=[logo_light_path, logo_dark_path],
         file_dep=["src/glyphsynth/lib/logo.py"],
         clean=True,
-    )
-
-
-def task_examples() -> Task:
-    # normalize to list of (src path, dest filename) tuples
-    examples_norm: list[tuple[str, str]] = [
-        example if isinstance(example, tuple) else (example, Path(example).name)
-        for example in EXAMPLES
-    ]
-
-    # collect source/target paths
-    sources = [
-        str(TEST_OUT_PATH / "test_examples" / src_path) for src_path, _ in examples_norm
-    ]
-    targets = [str(EXAMPLES_PATH / dest_filename) for _, dest_filename in examples_norm]
-
-    return Task(
-        "examples",
-        actions=[f"cp {source} {target}" for source, target in zip(sources, targets)],
-        targets=targets,
-        file_dep=sources,
-        clean=[f"rm -rf {EXAMPLES_PATH}/*"],
     )

@@ -1,0 +1,11 @@
+<?xml version="1.0" ?>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:ev="http://www.w3.org/2001/xml-events" xmlns:xlink="http://www.w3.org/1999/xlink" baseProfile="full" height="1024.0" version="1.1" width="1024.0">
+  <defs/>
+  <svg class="MultiSquareDrawing" height="1024" id="multi-square" width="1024">
+    <defs/>
+    <rect fill="rgb(250, 50, 0)" height="512.0" width="512.0" x="0.0" y="0.0"/>
+    <rect fill="rgb(250, 250, 0)" height="512.0" width="512.0" x="512.0" y="0.0"/>
+    <rect fill="rgb(0, 50, 250)" height="512.0" width="512.0" x="0.0" y="512.0"/>
+    <rect fill="rgb(0, 250, 50)" height="512.0" width="512.0" x="512.0" y="512.0"/>
+  </svg>
+</svg>

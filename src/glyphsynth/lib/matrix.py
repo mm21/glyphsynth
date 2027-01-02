@@ -1,4 +1,4 @@
-from typing import Sequence
+from collections.abc import Sequence
 
 from ..drawing import BaseDrawing, BaseParams
 
@@ -29,9 +29,9 @@ class BaseMatrixDrawing(BaseDrawing[MatrixParams]):
     def init(self):
         # validate rows
         for i, row in enumerate(self.params.rows):
-            assert len(row) == len(
-                self.params.rows[i - 1]
-            ), f"Row lengths inconsistent: {self.params.rows}"
+            assert len(row) == len(self.params.rows[i - 1]), (
+                f"Row lengths inconsistent: {self.params.rows}"
+            )
 
         self.canonical_size = self._get_size()
 
@@ -71,8 +71,8 @@ class BaseMatrixDrawing(BaseDrawing[MatrixParams]):
         if len(self.params.rows) == 0:
             return (0.0, 0.0)
 
-        rows: list[list[BaseDrawing]] = list([list(row) for row in self.params.rows])
-        cols: list[list[BaseDrawing]] = list(map(list, zip(*rows)))
+        rows: list[list[BaseDrawing]] = [list(row) for row in self.params.rows]
+        cols: list[list[BaseDrawing]] = list(map(list, zip(*rows, strict=False)))
 
         # get column widths
         col_widths = [max([d.size[0] for d in col]) for col in cols]

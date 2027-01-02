@@ -14,6 +14,10 @@ description: Workflow and conventions for Python development in this project. Us
 - Tested Python versions: 3.12, 3.13, 3.14.
 - Tool configuration is declared in `pyprojconf.py` and synced into `pyproject.toml` by pyprojkit. Fields marked `# pyprojkit-managed` are overwritten on sync: to change them, edit `pyprojconf.py` and run `uv run doit sync` instead.
 - Fields marked `# pyprojkit-tracked` may be edited by hand, but are updated on sync when they fall behind, e.g. the `uv_build` requirement when a newer uv is installed.
+- Content between `<!-- pyprojkit-*-start -->` and `<!-- pyprojkit-*-end -->` markers in `README.md` is overwritten on sync. To change an included section, edit the file named in its start marker and run `uv run doit sync` instead.
+- The project's brief description is set by `ProjectConfig.description` in `pyprojconf.py`. Never edit it between `<!-- pyprojkit-description-start -->` and `<!-- pyprojkit-description-end -->` markers, including those in documentation pages: change it there and run `uv run doit sync` instead.
+- Content between `# pyprojkit-*-start` and `# pyprojkit-*-end` markers in `dodo.py` is overwritten on sync with the tasks enabled in `pyprojconf.py`. Define other tasks outside of the markers, and add them to `__all__` after its end marker. After disabling a tool, run `uv run pyprojkit sync`, as `doit` can't load its task anymore.
+- Content between `<!-- pyprojkit-example-start ... -->` and `<!-- pyprojkit-example-end -->` markers in `README.md` and documentation pages is generated from the testcase named in the start marker. Never edit it by hand: edit the testcase and run `uv run doit examples` instead, which also updates images.
 
 ## Conventions
 
@@ -29,3 +33,74 @@ After changing Python code, run the following in order and resolve any failures 
 4. `uv run doit test`: runs the test suite with coverage. Add or update tests under `test/` for any changed behavior.
 
 For changes which may behave differently across Python versions, also run `uv run nox` to test against every pinned version.
+
+## GitHub workflows
+
+Generated in `.github/workflows` from `ProjectConfig.github`; don't edit them by hand. Settings without a dedicated option can be set via `overrides`.
+
+- `pyprojkit-preflight.yml`: runs `uv run doit preflight --check` upon push to `main` and for pull requests. Run the same command locally to reproduce a failure, or without `--check` to fix files in place. It also fails if committed badges are out of date: run `uv run doit badges` after changing tests or coverage.
+- `pyprojkit-release.yml`: makes a release; see below.
+
+If jobs need native dependencies, e.g. libraries or command-line tools, list their Debian packages in `GitHubConfig.apt_packages`. For any other setup, add GitHub Actions steps to `GitHubConfig.setup_steps`. Don't override `steps` for these, as that replaces all steps of a job, including those updated along with pyprojkit. Setup steps also run in the release job, with its permission to publish, so pin third-party actions by commit.
+
+## Initial repo setup
+
+One-time setup of the GitHub repository, which requires admin access to it. These change the repository's settings, so only run them when the user asks:
+
+1. Only allow squash merging, so that each pull request becomes one commit whose message is the pull request's title, which must then be a Conventional Commit:
+
+   ```bash
+   gh api -X PATCH repos/mm21/glyphsynth \
+     -F allow_squash_merge=true \
+     -F allow_merge_commit=false \
+     -F allow_rebase_merge=false \
+     -f squash_merge_commit_title=PR_TITLE \
+     -f squash_merge_commit_message=PR_BODY
+   ```
+2. Protect the default branch from deletion, force pushes, and merge commits, unless `gh api repos/mm21/glyphsynth/rulesets` shows it already is. Don't also require pull requests or status checks: they'd block the release workflow, which pushes directly to the branch.
+
+   ```bash
+   gh api -X POST repos/mm21/glyphsynth/rulesets \
+     -f name='Protect default branch' \
+     -f target=branch \
+     -f enforcement=active \
+     -f 'conditions[ref_name][include][]=~DEFAULT_BRANCH' \
+     -F 'conditions[ref_name][exclude][]' \
+     -f 'rules[][type]=deletion' \
+     -f 'rules[][type]=non_fast_forward' \
+     -f 'rules[][type]=required_linear_history'
+   ```
+3. Ask the user to add a trusted publisher on PyPI, which can't be done from the command line: in the project's publishing settings, or as a pending publisher at <https://pypi.org/manage/account/publishing/> if the project isn't on PyPI yet. Owner: `mm21`, repository: `glyphsynth`, workflow: `pyprojkit-release.yml`, environment: leave blank.
+
+## Releases
+
+Only make a release when the user explicitly asks for one: published versions can't be reused. Never bump the version in `pyproject.toml`, create release tags, or publish by hand.
+
+The version and release notes are derived from commits since the last `v<major>.<minor>.<patch>` tag, so write commit messages as [Conventional Commits](https://www.conventionalcommits.org), e.g. `feat(cli): add command`, with `!` after the type for breaking changes:
+
+| Commits | 0.x | 1.0 and later |
+| --- | --- | --- |
+| Breaking change | minor | major |
+| `feat` | patch | minor |
+| `fix`, `refactor`, `perf`, `build`, other | patch | patch |
+| Only `chore`, `ci`, `docs`, `style`, `test` | no release | no release |
+
+To leave a commit out of the release notes, end its message with a `Release-Notes: skip` trailer, e.g. `git commit --trailer "Release-Notes: skip"`. Only do so when the user asks. It doesn't affect the version, and breaking changes are always listed.
+
+Release notes credit co-authors from `Co-authored-by` trailers, so keep those of contributors when squashing or rewording commits. AI tools and bots are left out of the notes automatically.
+
+To release from `main`, which must be clean and pushed:
+
+```bash
+uv run doit release --github --dry-run  # show version and notes
+gh workflow run pyprojkit-release.yml  # release
+gh workflow run pyprojkit-release.yml -f bump=minor  # choose major, minor or patch
+gh workflow run pyprojkit-release.yml -f resume=v1.2.3  # finish a release
+gh run watch  # follow progress
+```
+
+To release locally instead, run `uv run doit release --github`, with `--bump` or `--resume` as needed.
+
+- Show the user the dry run's version and notes before releasing.
+- `doit preflight --check` must pass, and is run as part of the release.
+- If a release fails after its tag is pushed, resume it rather than making a new one or deleting the tag. Steps already done are skipped. While the release commit is the latest on the branch, rerunning without any options also resumes it.

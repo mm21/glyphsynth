@@ -1,0 +1,746 @@
+<?xml version="1.0" ?>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:ev="http://www.w3.org/2001/xml-events" xmlns:xlink="http://www.w3.org/1999/xlink" baseProfile="full" height="1135.0" version="1.1" width="265.0">
+  <rect fill="#ffffff" height="100%" width="100%" x="0" y="0"/>
+  <defs/>
+  <svg class="MatrixDrawing" height="1135.0" id="matrix" width="265.0">
+    <defs/>
+    <svg class="LetterComboGlyph-wrapper-insert" id="color-black__stroke_pct-2_5__aspect_ratio-3_5__letter1-A__letter2-A-wrapper-insert" x="15.0" y="15.0">
+      <defs/>
+      <g class="LetterComboGlyph-wrapper-transform" id="color-black__stroke_pct-2_5__aspect_ratio-3_5__letter1-A__letter2-A-wrapper-transform">
+        <svg class="LetterComboGlyph" height="105.0" id="color-black__stroke_pct-2_5__aspect_ratio-3_5__letter1-A__letter2-A" width="65.0">
+          <defs/>
+          <svg class="A-wrapper-insert" x="0.0" y="0.0">
+            <defs/>
+            <g class="A-wrapper-transform">
+              <svg class="A" height="105.0" width="65.0">
+                <defs/>
+                <polyline fill="none" points="1.25,103.75 32.5,1.25 63.75,103.75" stroke="black" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"/>
+                <line fill="none" stroke="black" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" x1="16.875" x2="48.125" y1="52.5" y2="52.5"/>
+              </svg>
+            </g>
+          </svg>
+          <svg class="A-wrapper-insert" x="0.0" y="0.0">
+            <defs/>
+            <g class="A-wrapper-transform" transform="rotate(180,32.5,52.5)">
+              <svg class="A" height="105.0" width="65.0">
+                <defs/>
+                <polyline fill="none" points="1.25,103.75 32.5,1.25 63.75,103.75" stroke="black" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"/>
+                <line fill="none" stroke="black" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" x1="16.875" x2="48.125" y1="52.5" y2="52.5"/>
+              </svg>
+            </g>
+          </svg>
+        </svg>
+      </g>
+    </svg>
+    <svg class="LetterComboGlyph-wrapper-insert" id="color-black__stroke_pct-5_0__aspect_ratio-3_5__letter1-A__letter2-A-wrapper-insert" x="97.5" y="12.5">
+      <defs/>
+      <g class="LetterComboGlyph-wrapper-transform" id="color-black__stroke_pct-5_0__aspect_ratio-3_5__letter1-A__letter2-A-wrapper-transform">
+        <svg class="LetterComboGlyph" height="110.0" id="color-black__stroke_pct-5_0__aspect_ratio-3_5__letter1-A__letter2-A" width="70.0">
+          <defs/>
+          <svg class="A-wrapper-insert" x="0.0" y="0.0">
+            <defs/>
+            <g class="A-wrapper-transform">
+              <svg class="A" height="110.0" width="70.0">
+                <defs/>
+                <polyline fill="none" points="2.5,107.5 35.0,2.5 67.5,107.5" stroke="black" stroke-linecap="round" stroke-linejoin="round" stroke-width="5.0"/>
+                <line fill="none" stroke="black" stroke-linecap="round" stroke-linejoin="round" stroke-width="5.0" x1="18.75" x2="51.25" y1="55.0" y2="55.0"/>
+              </svg>
+            </g>
+          </svg>
+          <svg class="A-wrapper-insert" x="0.0" y="0.0">
+            <defs/>
+            <g class="A-wrapper-transform" transform="rotate(180,35.0,55.0)">
+              <svg class="A" height="110.0" width="70.0">
+                <defs/>
+                <polyline fill="none" points="2.5,107.5 35.0,2.5 67.5,107.5" stroke="black" stroke-linecap="round" stroke-linejoin="round" stroke-width="5.0"/>
+                <line fill="none" stroke="black" stroke-linecap="round" stroke-linejoin="round" stroke-width="5.0" x1="18.75" x2="51.25" y1="55.0" y2="55.0"/>
+              </svg>
+            </g>
+          </svg>
+        </svg>
+      </g>
+    </svg>
+    <svg class="LetterComboGlyph-wrapper-insert" id="color-black__stroke_pct-7_5__aspect_ratio-3_5__letter1-A__letter2-A-wrapper-insert" x="180.0" y="10.0">
+      <defs/>
+      <g class="LetterComboGlyph-wrapper-transform" id="color-black__stroke_pct-7_5__aspect_ratio-3_5__letter1-A__letter2-A-wrapper-transform">
+        <svg class="LetterComboGlyph" height="115.0" id="color-black__stroke_pct-7_5__aspect_ratio-3_5__letter1-A__letter2-A" width="75.0">
+          <defs/>
+          <svg class="A-wrapper-insert" x="0.0" y="0.0">
+            <defs/>
+            <g class="A-wrapper-transform">
+              <svg class="A" height="115.0" width="75.0">
+                <defs/>
+                <polyline fill="none" points="3.75,111.25 37.5,3.75 71.25,111.25" stroke="black" stroke-linecap="round" stroke-linejoin="round" stroke-width="7.5"/>
+                <line fill="none" stroke="black" stroke-linecap="round" stroke-linejoin="round" stroke-width="7.5" x1="20.625" x2="54.375" y1="57.5" y2="57.5"/>
+              </svg>
+            </g>
+          </svg>
+          <svg class="A-wrapper-insert" x="0.0" y="0.0">
+            <defs/>
+            <g class="A-wrapper-transform" transform="rotate(180,37.5,57.5)">
+              <svg class="A" height="115.0" width="75.0">
+                <defs/>
+                <polyline fill="none" points="3.75,111.25 37.5,3.75 71.25,111.25" stroke="black" stroke-linecap="round" stroke-linejoin="round" stroke-width="7.5"/>
+                <line fill="none" stroke="black" stroke-linecap="round" stroke-linejoin="round" stroke-width="7.5" x1="20.625" x2="54.375" y1="57.5" y2="57.5"/>
+              </svg>
+            </g>
+          </svg>
+        </svg>
+      </g>
+    </svg>
+    <svg class="LetterComboGlyph-wrapper-insert" id="color-black__stroke_pct-2_5__aspect_ratio-3_5__letter1-A__letter2-M-wrapper-insert" x="15.0" y="140.0">
+      <defs/>
+      <g class="LetterComboGlyph-wrapper-transform" id="color-black__stroke_pct-2_5__aspect_ratio-3_5__letter1-A__letter2-M-wrapper-transform">
+        <svg class="LetterComboGlyph" height="105.0" id="color-black__stroke_pct-2_5__aspect_ratio-3_5__letter1-A__letter2-M" width="65.0">
+          <defs/>
+          <svg class="A-wrapper-insert" x="0.0" y="0.0">
+            <defs/>
+            <g class="A-wrapper-transform">
+              <svg class="A" height="105.0" width="65.0">
+                <defs/>
+                <polyline fill="none" points="1.25,103.75 32.5,1.25 63.75,103.75" stroke="black" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"/>
+                <line fill="none" stroke="black" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" x1="16.875" x2="48.125" y1="52.5" y2="52.5"/>
+              </svg>
+            </g>
+          </svg>
+          <svg class="M-wrapper-insert" x="0.0" y="0.0">
+            <defs/>
+            <g class="M-wrapper-transform" transform="rotate(180,32.5,52.5)">
+              <svg class="M" height="105.0" width="65.0">
+                <defs/>
+                <polyline fill="none" points="1.25,103.75 1.25,1.25 32.5,103.75 63.75,1.25 63.75,103.75" stroke="black" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"/>
+              </svg>
+            </g>
+          </svg>
+        </svg>
+      </g>
+    </svg>
+    <svg class="LetterComboGlyph-wrapper-insert" id="color-black__stroke_pct-5_0__aspect_ratio-3_5__letter1-A__letter2-M-wrapper-insert" x="97.5" y="137.5">
+      <defs/>
+      <g class="LetterComboGlyph-wrapper-transform" id="color-black__stroke_pct-5_0__aspect_ratio-3_5__letter1-A__letter2-M-wrapper-transform">
+        <svg class="LetterComboGlyph" height="110.0" id="color-black__stroke_pct-5_0__aspect_ratio-3_5__letter1-A__letter2-M" width="70.0">
+          <defs/>
+          <svg class="A-wrapper-insert" x="0.0" y="0.0">
+            <defs/>
+            <g class="A-wrapper-transform">
+              <svg class="A" height="110.0" width="70.0">
+                <defs/>
+                <polyline fill="none" points="2.5,107.5 35.0,2.5 67.5,107.5" stroke="black" stroke-linecap="round" stroke-linejoin="round" stroke-width="5.0"/>
+                <line fill="none" stroke="black" stroke-linecap="round" stroke-linejoin="round" stroke-width="5.0" x1="18.75" x2="51.25" y1="55.0" y2="55.0"/>
+              </svg>
+            </g>
+          </svg>
+          <svg class="M-wrapper-insert" x="0.0" y="0.0">
+            <defs/>
+            <g class="M-wrapper-transform" transform="rotate(180,35.0,55.0)">
+              <svg class="M" height="110.0" width="70.0">
+                <defs/>
+                <polyline fill="none" points="2.5,107.5 2.5,2.5 35.0,107.5 67.5,2.5 67.5,107.5" stroke="black" stroke-linecap="round" stroke-linejoin="round" stroke-width="5.0"/>
+              </svg>
+            </g>
+          </svg>
+        </svg>
+      </g>
+    </svg>
+    <svg class="LetterComboGlyph-wrapper-insert" id="color-black__stroke_pct-7_5__aspect_ratio-3_5__letter1-A__letter2-M-wrapper-insert" x="180.0" y="135.0">
+      <defs/>
+      <g class="LetterComboGlyph-wrapper-transform" id="color-black__stroke_pct-7_5__aspect_ratio-3_5__letter1-A__letter2-M-wrapper-transform">
+        <svg class="LetterComboGlyph" height="115.0" id="color-black__stroke_pct-7_5__aspect_ratio-3_5__letter1-A__letter2-M" width="75.0">
+          <defs/>
+          <svg class="A-wrapper-insert" x="0.0" y="0.0">
+            <defs/>
+            <g class="A-wrapper-transform">
+              <svg class="A" height="115.0" width="75.0">
+                <defs/>
+                <polyline fill="none" points="3.75,111.25 37.5,3.75 71.25,111.25" stroke="black" stroke-linecap="round" stroke-linejoin="round" stroke-width="7.5"/>
+                <line fill="none" stroke="black" stroke-linecap="round" stroke-linejoin="round" stroke-width="7.5" x1="20.625" x2="54.375" y1="57.5" y2="57.5"/>
+              </svg>
+            </g>
+          </svg>
+          <svg class="M-wrapper-insert" x="0.0" y="0.0">
+            <defs/>
+            <g class="M-wrapper-transform" transform="rotate(180,37.5,57.5)">
+              <svg class="M" height="115.0" width="75.0">
+                <defs/>
+                <polyline fill="none" points="3.75,111.25 3.75,3.75 37.5,111.25 71.25,3.75 71.25,111.25" stroke="black" stroke-linecap="round" stroke-linejoin="round" stroke-width="7.5"/>
+              </svg>
+            </g>
+          </svg>
+        </svg>
+      </g>
+    </svg>
+    <svg class="LetterComboGlyph-wrapper-insert" id="color-black__stroke_pct-2_5__aspect_ratio-3_5__letter1-A__letter2-Y-wrapper-insert" x="15.0" y="265.0">
+      <defs/>
+      <g class="LetterComboGlyph-wrapper-transform" id="color-black__stroke_pct-2_5__aspect_ratio-3_5__letter1-A__letter2-Y-wrapper-transform">
+        <svg class="LetterComboGlyph" height="105.0" id="color-black__stroke_pct-2_5__aspect_ratio-3_5__letter1-A__letter2-Y" width="65.0">
+          <defs/>
+          <svg class="A-wrapper-insert" x="0.0" y="0.0">
+            <defs/>
+            <g class="A-wrapper-transform">
+              <svg class="A" height="105.0" width="65.0">
+                <defs/>
+                <polyline fill="none" points="1.25,103.75 32.5,1.25 63.75,103.75" stroke="black" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"/>
+                <line fill="none" stroke="black" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" x1="16.875" x2="48.125" y1="52.5" y2="52.5"/>
+              </svg>
+            </g>
+          </svg>
+          <svg class="Y-wrapper-insert" x="0.0" y="0.0">
+            <defs/>
+            <g class="Y-wrapper-transform" transform="rotate(180,32.5,52.5)">
+              <svg class="Y" height="105.0" width="65.0">
+                <defs/>
+                <polyline fill="none" points="1.25,1.25 32.5,52.5 63.75,1.25" stroke="black" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"/>
+                <line fill="none" stroke="black" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" x1="32.5" x2="32.5" y1="52.5" y2="103.75"/>
+              </svg>
+            </g>
+          </svg>
+        </svg>
+      </g>
+    </svg>
+    <svg class="LetterComboGlyph-wrapper-insert" id="color-black__stroke_pct-5_0__aspect_ratio-3_5__letter1-A__letter2-Y-wrapper-insert" x="97.5" y="262.5">
+      <defs/>
+      <g class="LetterComboGlyph-wrapper-transform" id="color-black__stroke_pct-5_0__aspect_ratio-3_5__letter1-A__letter2-Y-wrapper-transform">
+        <svg class="LetterComboGlyph" height="110.0" id="color-black__stroke_pct-5_0__aspect_ratio-3_5__letter1-A__letter2-Y" width="70.0">
+          <defs/>
+          <svg class="A-wrapper-insert" x="0.0" y="0.0">
+            <defs/>
+            <g class="A-wrapper-transform">
+              <svg class="A" height="110.0" width="70.0">
+                <defs/>
+                <polyline fill="none" points="2.5,107.5 35.0,2.5 67.5,107.5" stroke="black" stroke-linecap="round" stroke-linejoin="round" stroke-width="5.0"/>
+                <line fill="none" stroke="black" stroke-linecap="round" stroke-linejoin="round" stroke-width="5.0" x1="18.75" x2="51.25" y1="55.0" y2="55.0"/>
+              </svg>
+            </g>
+          </svg>
+          <svg class="Y-wrapper-insert" x="0.0" y="0.0">
+            <defs/>
+            <g class="Y-wrapper-transform" transform="rotate(180,35.0,55.0)">
+              <svg class="Y" height="110.0" width="70.0">
+                <defs/>
+                <polyline fill="none" points="2.5,2.5 35.0,55.0 67.5,2.5" stroke="black" stroke-linecap="round" stroke-linejoin="round" stroke-width="5.0"/>
+                <line fill="none" stroke="black" stroke-linecap="round" stroke-linejoin="round" stroke-width="5.0" x1="35.0" x2="35.0" y1="55.0" y2="107.5"/>
+              </svg>
+            </g>
+          </svg>
+        </svg>
+      </g>
+    </svg>
+    <svg class="LetterComboGlyph-wrapper-insert" id="color-black__stroke_pct-7_5__aspect_ratio-3_5__letter1-A__letter2-Y-wrapper-insert" x="180.0" y="260.0">
+      <defs/>
+      <g class="LetterComboGlyph-wrapper-transform" id="color-black__stroke_pct-7_5__aspect_ratio-3_5__letter1-A__letter2-Y-wrapper-transform">
+        <svg class="LetterComboGlyph" height="115.0" id="color-black__stroke_pct-7_5__aspect_ratio-3_5__letter1-A__letter2-Y" width="75.0">
+          <defs/>
+          <svg class="A-wrapper-insert" x="0.0" y="0.0">
+            <defs/>
+            <g class="A-wrapper-transform">
+              <svg class="A" height="115.0" width="75.0">
+                <defs/>
+                <polyline fill="none" points="3.75,111.25 37.5,3.75 71.25,111.25" stroke="black" stroke-linecap="round" stroke-linejoin="round" stroke-width="7.5"/>
+                <line fill="none" stroke="black" stroke-linecap="round" stroke-linejoin="round" stroke-width="7.5" x1="20.625" x2="54.375" y1="57.5" y2="57.5"/>
+              </svg>
+            </g>
+          </svg>
+          <svg class="Y-wrapper-insert" x="0.0" y="0.0">
+            <defs/>
+            <g class="Y-wrapper-transform" transform="rotate(180,37.5,57.5)">
+              <svg class="Y" height="115.0" width="75.0">
+                <defs/>
+                <polyline fill="none" points="3.75,3.75 37.5,57.5 71.25,3.75" stroke="black" stroke-linecap="round" stroke-linejoin="round" stroke-width="7.5"/>
+                <line fill="none" stroke="black" stroke-linecap="round" stroke-linejoin="round" stroke-width="7.5" x1="37.5" x2="37.5" y1="57.5" y2="111.25"/>
+              </svg>
+            </g>
+          </svg>
+        </svg>
+      </g>
+    </svg>
+    <svg class="LetterComboGlyph-wrapper-insert" id="color-black__stroke_pct-2_5__aspect_ratio-3_5__letter1-M__letter2-A-wrapper-insert" x="15.0" y="390.0">
+      <defs/>
+      <g class="LetterComboGlyph-wrapper-transform" id="color-black__stroke_pct-2_5__aspect_ratio-3_5__letter1-M__letter2-A-wrapper-transform">
+        <svg class="LetterComboGlyph" height="105.0" id="color-black__stroke_pct-2_5__aspect_ratio-3_5__letter1-M__letter2-A" width="65.0">
+          <defs/>
+          <svg class="M-wrapper-insert" x="0.0" y="0.0">
+            <defs/>
+            <g class="M-wrapper-transform">
+              <svg class="M" height="105.0" width="65.0">
+                <defs/>
+                <polyline fill="none" points="1.25,103.75 1.25,1.25 32.5,103.75 63.75,1.25 63.75,103.75" stroke="black" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"/>
+              </svg>
+            </g>
+          </svg>
+          <svg class="A-wrapper-insert" x="0.0" y="0.0">
+            <defs/>
+            <g class="A-wrapper-transform" transform="rotate(180,32.5,52.5)">
+              <svg class="A" height="105.0" width="65.0">
+                <defs/>
+                <polyline fill="none" points="1.25,103.75 32.5,1.25 63.75,103.75" stroke="black" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"/>
+                <line fill="none" stroke="black" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" x1="16.875" x2="48.125" y1="52.5" y2="52.5"/>
+              </svg>
+            </g>
+          </svg>
+        </svg>
+      </g>
+    </svg>
+    <svg class="LetterComboGlyph-wrapper-insert" id="color-black__stroke_pct-5_0__aspect_ratio-3_5__letter1-M__letter2-A-wrapper-insert" x="97.5" y="387.5">
+      <defs/>
+      <g class="LetterComboGlyph-wrapper-transform" id="color-black__stroke_pct-5_0__aspect_ratio-3_5__letter1-M__letter2-A-wrapper-transform">
+        <svg class="LetterComboGlyph" height="110.0" id="color-black__stroke_pct-5_0__aspect_ratio-3_5__letter1-M__letter2-A" width="70.0">
+          <defs/>
+          <svg class="M-wrapper-insert" x="0.0" y="0.0">
+            <defs/>
+            <g class="M-wrapper-transform">
+              <svg class="M" height="110.0" width="70.0">
+                <defs/>
+                <polyline fill="none" points="2.5,107.5 2.5,2.5 35.0,107.5 67.5,2.5 67.5,107.5" stroke="black" stroke-linecap="round" stroke-linejoin="round" stroke-width="5.0"/>
+              </svg>
+            </g>
+          </svg>
+          <svg class="A-wrapper-insert" x="0.0" y="0.0">
+            <defs/>
+            <g class="A-wrapper-transform" transform="rotate(180,35.0,55.0)">
+              <svg class="A" height="110.0" width="70.0">
+                <defs/>
+                <polyline fill="none" points="2.5,107.5 35.0,2.5 67.5,107.5" stroke="black" stroke-linecap="round" stroke-linejoin="round" stroke-width="5.0"/>
+                <line fill="none" stroke="black" stroke-linecap="round" stroke-linejoin="round" stroke-width="5.0" x1="18.75" x2="51.25" y1="55.0" y2="55.0"/>
+              </svg>
+            </g>
+          </svg>
+        </svg>
+      </g>
+    </svg>
+    <svg class="LetterComboGlyph-wrapper-insert" id="color-black__stroke_pct-7_5__aspect_ratio-3_5__letter1-M__letter2-A-wrapper-insert" x="180.0" y="385.0">
+      <defs/>
+      <g class="LetterComboGlyph-wrapper-transform" id="color-black__stroke_pct-7_5__aspect_ratio-3_5__letter1-M__letter2-A-wrapper-transform">
+        <svg class="LetterComboGlyph" height="115.0" id="color-black__stroke_pct-7_5__aspect_ratio-3_5__letter1-M__letter2-A" width="75.0">
+          <defs/>
+          <svg class="M-wrapper-insert" x="0.0" y="0.0">
+            <defs/>
+            <g class="M-wrapper-transform">
+              <svg class="M" height="115.0" width="75.0">
+                <defs/>
+                <polyline fill="none" points="3.75,111.25 3.75,3.75 37.5,111.25 71.25,3.75 71.25,111.25" stroke="black" stroke-linecap="round" stroke-linejoin="round" stroke-width="7.5"/>
+              </svg>
+            </g>
+          </svg>
+          <svg class="A-wrapper-insert" x="0.0" y="0.0">
+            <defs/>
+            <g class="A-wrapper-transform" transform="rotate(180,37.5,57.5)">
+              <svg class="A" height="115.0" width="75.0">
+                <defs/>
+                <polyline fill="none" points="3.75,111.25 37.5,3.75 71.25,111.25" stroke="black" stroke-linecap="round" stroke-linejoin="round" stroke-width="7.5"/>
+                <line fill="none" stroke="black" stroke-linecap="round" stroke-linejoin="round" stroke-width="7.5" x1="20.625" x2="54.375" y1="57.5" y2="57.5"/>
+              </svg>
+            </g>
+          </svg>
+        </svg>
+      </g>
+    </svg>
+    <svg class="LetterComboGlyph-wrapper-insert" id="color-black__stroke_pct-2_5__aspect_ratio-3_5__letter1-M__letter2-M-wrapper-insert" x="15.0" y="515.0">
+      <defs/>
+      <g class="LetterComboGlyph-wrapper-transform" id="color-black__stroke_pct-2_5__aspect_ratio-3_5__letter1-M__letter2-M-wrapper-transform">
+        <svg class="LetterComboGlyph" height="105.0" id="color-black__stroke_pct-2_5__aspect_ratio-3_5__letter1-M__letter2-M" width="65.0">
+          <defs/>
+          <svg class="M-wrapper-insert" x="0.0" y="0.0">
+            <defs/>
+            <g class="M-wrapper-transform">
+              <svg class="M" height="105.0" width="65.0">
+                <defs/>
+                <polyline fill="none" points="1.25,103.75 1.25,1.25 32.5,103.75 63.75,1.25 63.75,103.75" stroke="black" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"/>
+              </svg>
+            </g>
+          </svg>
+          <svg class="M-wrapper-insert" x="0.0" y="0.0">
+            <defs/>
+            <g class="M-wrapper-transform" transform="rotate(180,32.5,52.5)">
+              <svg class="M" height="105.0" width="65.0">
+                <defs/>
+                <polyline fill="none" points="1.25,103.75 1.25,1.25 32.5,103.75 63.75,1.25 63.75,103.75" stroke="black" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"/>
+              </svg>
+            </g>
+          </svg>
+        </svg>
+      </g>
+    </svg>
+    <svg class="LetterComboGlyph-wrapper-insert" id="color-black__stroke_pct-5_0__aspect_ratio-3_5__letter1-M__letter2-M-wrapper-insert" x="97.5" y="512.5">
+      <defs/>
+      <g class="LetterComboGlyph-wrapper-transform" id="color-black__stroke_pct-5_0__aspect_ratio-3_5__letter1-M__letter2-M-wrapper-transform">
+        <svg class="LetterComboGlyph" height="110.0" id="color-black__stroke_pct-5_0__aspect_ratio-3_5__letter1-M__letter2-M" width="70.0">
+          <defs/>
+          <svg class="M-wrapper-insert" x="0.0" y="0.0">
+            <defs/>
+            <g class="M-wrapper-transform">
+              <svg class="M" height="110.0" width="70.0">
+                <defs/>
+                <polyline fill="none" points="2.5,107.5 2.5,2.5 35.0,107.5 67.5,2.5 67.5,107.5" stroke="black" stroke-linecap="round" stroke-linejoin="round" stroke-width="5.0"/>
+              </svg>
+            </g>
+          </svg>
+          <svg class="M-wrapper-insert" x="0.0" y="0.0">
+            <defs/>
+            <g class="M-wrapper-transform" transform="rotate(180,35.0,55.0)">
+              <svg class="M" height="110.0" width="70.0">
+                <defs/>
+                <polyline fill="none" points="2.5,107.5 2.5,2.5 35.0,107.5 67.5,2.5 67.5,107.5" stroke="black" stroke-linecap="round" stroke-linejoin="round" stroke-width="5.0"/>
+              </svg>
+            </g>
+          </svg>
+        </svg>
+      </g>
+    </svg>
+    <svg class="LetterComboGlyph-wrapper-insert" id="color-black__stroke_pct-7_5__aspect_ratio-3_5__letter1-M__letter2-M-wrapper-insert" x="180.0" y="510.0">
+      <defs/>
+      <g class="LetterComboGlyph-wrapper-transform" id="color-black__stroke_pct-7_5__aspect_ratio-3_5__letter1-M__letter2-M-wrapper-transform">
+        <svg class="LetterComboGlyph" height="115.0" id="color-black__stroke_pct-7_5__aspect_ratio-3_5__letter1-M__letter2-M" width="75.0">
+          <defs/>
+          <svg class="M-wrapper-insert" x="0.0" y="0.0">
+            <defs/>
+            <g class="M-wrapper-transform">
+              <svg class="M" height="115.0" width="75.0">
+                <defs/>
+                <polyline fill="none" points="3.75,111.25 3.75,3.75 37.5,111.25 71.25,3.75 71.25,111.25" stroke="black" stroke-linecap="round" stroke-linejoin="round" stroke-width="7.5"/>
+              </svg>
+            </g>
+          </svg>
+          <svg class="M-wrapper-insert" x="0.0" y="0.0">
+            <defs/>
+            <g class="M-wrapper-transform" transform="rotate(180,37.5,57.5)">
+              <svg class="M" height="115.0" width="75.0">
+                <defs/>
+                <polyline fill="none" points="3.75,111.25 3.75,3.75 37.5,111.25 71.25,3.75 71.25,111.25" stroke="black" stroke-linecap="round" stroke-linejoin="round" stroke-width="7.5"/>
+              </svg>
+            </g>
+          </svg>
+        </svg>
+      </g>
+    </svg>
+    <svg class="LetterComboGlyph-wrapper-insert" id="color-black__stroke_pct-2_5__aspect_ratio-3_5__letter1-M__letter2-Y-wrapper-insert" x="15.0" y="640.0">
+      <defs/>
+      <g class="LetterComboGlyph-wrapper-transform" id="color-black__stroke_pct-2_5__aspect_ratio-3_5__letter1-M__letter2-Y-wrapper-transform">
+        <svg class="LetterComboGlyph" height="105.0" id="color-black__stroke_pct-2_5__aspect_ratio-3_5__letter1-M__letter2-Y" width="65.0">
+          <defs/>
+          <svg class="M-wrapper-insert" x="0.0" y="0.0">
+            <defs/>
+            <g class="M-wrapper-transform">
+              <svg class="M" height="105.0" width="65.0">
+                <defs/>
+                <polyline fill="none" points="1.25,103.75 1.25,1.25 32.5,103.75 63.75,1.25 63.75,103.75" stroke="black" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"/>
+              </svg>
+            </g>
+          </svg>
+          <svg class="Y-wrapper-insert" x="0.0" y="0.0">
+            <defs/>
+            <g class="Y-wrapper-transform" transform="rotate(180,32.5,52.5)">
+              <svg class="Y" height="105.0" width="65.0">
+                <defs/>
+                <polyline fill="none" points="1.25,1.25 32.5,52.5 63.75,1.25" stroke="black" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"/>
+                <line fill="none" stroke="black" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" x1="32.5" x2="32.5" y1="52.5" y2="103.75"/>
+              </svg>
+            </g>
+          </svg>
+        </svg>
+      </g>
+    </svg>
+    <svg class="LetterComboGlyph-wrapper-insert" id="color-black__stroke_pct-5_0__aspect_ratio-3_5__letter1-M__letter2-Y-wrapper-insert" x="97.5" y="637.5">
+      <defs/>
+      <g class="LetterComboGlyph-wrapper-transform" id="color-black__stroke_pct-5_0__aspect_ratio-3_5__letter1-M__letter2-Y-wrapper-transform">
+        <svg class="LetterComboGlyph" height="110.0" id="color-black__stroke_pct-5_0__aspect_ratio-3_5__letter1-M__letter2-Y" width="70.0">
+          <defs/>
+          <svg class="M-wrapper-insert" x="0.0" y="0.0">
+            <defs/>
+            <g class="M-wrapper-transform">
+              <svg class="M" height="110.0" width="70.0">
+                <defs/>
+                <polyline fill="none" points="2.5,107.5 2.5,2.5 35.0,107.5 67.5,2.5 67.5,107.5" stroke="black" stroke-linecap="round" stroke-linejoin="round" stroke-width="5.0"/>
+              </svg>
+            </g>
+          </svg>
+          <svg class="Y-wrapper-insert" x="0.0" y="0.0">
+            <defs/>
+            <g class="Y-wrapper-transform" transform="rotate(180,35.0,55.0)">
+              <svg class="Y" height="110.0" width="70.0">
+                <defs/>
+                <polyline fill="none" points="2.5,2.5 35.0,55.0 67.5,2.5" stroke="black" stroke-linecap="round" stroke-linejoin="round" stroke-width="5.0"/>
+                <line fill="none" stroke="black" stroke-linecap="round" stroke-linejoin="round" stroke-width="5.0" x1="35.0" x2="35.0" y1="55.0" y2="107.5"/>
+              </svg>
+            </g>
+          </svg>
+        </svg>
+      </g>
+    </svg>
+    <svg class="LetterComboGlyph-wrapper-insert" id="color-black__stroke_pct-7_5__aspect_ratio-3_5__letter1-M__letter2-Y-wrapper-insert" x="180.0" y="635.0">
+      <defs/>
+      <g class="LetterComboGlyph-wrapper-transform" id="color-black__stroke_pct-7_5__aspect_ratio-3_5__letter1-M__letter2-Y-wrapper-transform">
+        <svg class="LetterComboGlyph" height="115.0" id="color-black__stroke_pct-7_5__aspect_ratio-3_5__letter1-M__letter2-Y" width="75.0">
+          <defs/>
+          <svg class="M-wrapper-insert" x="0.0" y="0.0">
+            <defs/>
+            <g class="M-wrapper-transform">
+              <svg class="M" height="115.0" width="75.0">
+                <defs/>
+                <polyline fill="none" points="3.75,111.25 3.75,3.75 37.5,111.25 71.25,3.75 71.25,111.25" stroke="black" stroke-linecap="round" stroke-linejoin="round" stroke-width="7.5"/>
+              </svg>
+            </g>
+          </svg>
+          <svg class="Y-wrapper-insert" x="0.0" y="0.0">
+            <defs/>
+            <g class="Y-wrapper-transform" transform="rotate(180,37.5,57.5)">
+              <svg class="Y" height="115.0" width="75.0">
+                <defs/>
+                <polyline fill="none" points="3.75,3.75 37.5,57.5 71.25,3.75" stroke="black" stroke-linecap="round" stroke-linejoin="round" stroke-width="7.5"/>
+                <line fill="none" stroke="black" stroke-linecap="round" stroke-linejoin="round" stroke-width="7.5" x1="37.5" x2="37.5" y1="57.5" y2="111.25"/>
+              </svg>
+            </g>
+          </svg>
+        </svg>
+      </g>
+    </svg>
+    <svg class="LetterComboGlyph-wrapper-insert" id="color-black__stroke_pct-2_5__aspect_ratio-3_5__letter1-Y__letter2-A-wrapper-insert" x="15.0" y="765.0">
+      <defs/>
+      <g class="LetterComboGlyph-wrapper-transform" id="color-black__stroke_pct-2_5__aspect_ratio-3_5__letter1-Y__letter2-A-wrapper-transform">
+        <svg class="LetterComboGlyph" height="105.0" id="color-black__stroke_pct-2_5__aspect_ratio-3_5__letter1-Y__letter2-A" width="65.0">
+          <defs/>
+          <svg class="Y-wrapper-insert" x="0.0" y="0.0">
+            <defs/>
+            <g class="Y-wrapper-transform">
+              <svg class="Y" height="105.0" width="65.0">
+                <defs/>
+                <polyline fill="none" points="1.25,1.25 32.5,52.5 63.75,1.25" stroke="black" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"/>
+                <line fill="none" stroke="black" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" x1="32.5" x2="32.5" y1="52.5" y2="103.75"/>
+              </svg>
+            </g>
+          </svg>
+          <svg class="A-wrapper-insert" x="0.0" y="0.0">
+            <defs/>
+            <g class="A-wrapper-transform" transform="rotate(180,32.5,52.5)">
+              <svg class="A" height="105.0" width="65.0">
+                <defs/>
+                <polyline fill="none" points="1.25,103.75 32.5,1.25 63.75,103.75" stroke="black" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"/>
+                <line fill="none" stroke="black" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" x1="16.875" x2="48.125" y1="52.5" y2="52.5"/>
+              </svg>
+            </g>
+          </svg>
+        </svg>
+      </g>
+    </svg>
+    <svg class="LetterComboGlyph-wrapper-insert" id="color-black__stroke_pct-5_0__aspect_ratio-3_5__letter1-Y__letter2-A-wrapper-insert" x="97.5" y="762.5">
+      <defs/>
+      <g class="LetterComboGlyph-wrapper-transform" id="color-black__stroke_pct-5_0__aspect_ratio-3_5__letter1-Y__letter2-A-wrapper-transform">
+        <svg class="LetterComboGlyph" height="110.0" id="color-black__stroke_pct-5_0__aspect_ratio-3_5__letter1-Y__letter2-A" width="70.0">
+          <defs/>
+          <svg class="Y-wrapper-insert" x="0.0" y="0.0">
+            <defs/>
+            <g class="Y-wrapper-transform">
+              <svg class="Y" height="110.0" width="70.0">
+                <defs/>
+                <polyline fill="none" points="2.5,2.5 35.0,55.0 67.5,2.5" stroke="black" stroke-linecap="round" stroke-linejoin="round" stroke-width="5.0"/>
+                <line fill="none" stroke="black" stroke-linecap="round" stroke-linejoin="round" stroke-width="5.0" x1="35.0" x2="35.0" y1="55.0" y2="107.5"/>
+              </svg>
+            </g>
+          </svg>
+          <svg class="A-wrapper-insert" x="0.0" y="0.0">
+            <defs/>
+            <g class="A-wrapper-transform" transform="rotate(180,35.0,55.0)">
+              <svg class="A" height="110.0" width="70.0">
+                <defs/>
+                <polyline fill="none" points="2.5,107.5 35.0,2.5 67.5,107.5" stroke="black" stroke-linecap="round" stroke-linejoin="round" stroke-width="5.0"/>
+                <line fill="none" stroke="black" stroke-linecap="round" stroke-linejoin="round" stroke-width="5.0" x1="18.75" x2="51.25" y1="55.0" y2="55.0"/>
+              </svg>
+            </g>
+          </svg>
+        </svg>
+      </g>
+    </svg>
+    <svg class="LetterComboGlyph-wrapper-insert" id="color-black__stroke_pct-7_5__aspect_ratio-3_5__letter1-Y__letter2-A-wrapper-insert" x="180.0" y="760.0">
+      <defs/>
+      <g class="LetterComboGlyph-wrapper-transform" id="color-black__stroke_pct-7_5__aspect_ratio-3_5__letter1-Y__letter2-A-wrapper-transform">
+        <svg class="LetterComboGlyph" height="115.0" id="color-black__stroke_pct-7_5__aspect_ratio-3_5__letter1-Y__letter2-A" width="75.0">
+          <defs/>
+          <svg class="Y-wrapper-insert" x="0.0" y="0.0">
+            <defs/>
+            <g class="Y-wrapper-transform">
+              <svg class="Y" height="115.0" width="75.0">
+                <defs/>
+                <polyline fill="none" points="3.75,3.75 37.5,57.5 71.25,3.75" stroke="black" stroke-linecap="round" stroke-linejoin="round" stroke-width="7.5"/>
+                <line fill="none" stroke="black" stroke-linecap="round" stroke-linejoin="round" stroke-width="7.5" x1="37.5" x2="37.5" y1="57.5" y2="111.25"/>
+              </svg>
+            </g>
+          </svg>
+          <svg class="A-wrapper-insert" x="0.0" y="0.0">
+            <defs/>
+            <g class="A-wrapper-transform" transform="rotate(180,37.5,57.5)">
+              <svg class="A" height="115.0" width="75.0">
+                <defs/>
+                <polyline fill="none" points="3.75,111.25 37.5,3.75 71.25,111.25" stroke="black" stroke-linecap="round" stroke-linejoin="round" stroke-width="7.5"/>
+                <line fill="none" stroke="black" stroke-linecap="round" stroke-linejoin="round" stroke-width="7.5" x1="20.625" x2="54.375" y1="57.5" y2="57.5"/>
+              </svg>
+            </g>
+          </svg>
+        </svg>
+      </g>
+    </svg>
+    <svg class="LetterComboGlyph-wrapper-insert" id="color-black__stroke_pct-2_5__aspect_ratio-3_5__letter1-Y__letter2-M-wrapper-insert" x="15.0" y="890.0">
+      <defs/>
+      <g class="LetterComboGlyph-wrapper-transform" id="color-black__stroke_pct-2_5__aspect_ratio-3_5__letter1-Y__letter2-M-wrapper-transform">
+        <svg class="LetterComboGlyph" height="105.0" id="color-black__stroke_pct-2_5__aspect_ratio-3_5__letter1-Y__letter2-M" width="65.0">
+          <defs/>
+          <svg class="Y-wrapper-insert" x="0.0" y="0.0">
+            <defs/>
+            <g class="Y-wrapper-transform">
+              <svg class="Y" height="105.0" width="65.0">
+                <defs/>
+                <polyline fill="none" points="1.25,1.25 32.5,52.5 63.75,1.25" stroke="black" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"/>
+                <line fill="none" stroke="black" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" x1="32.5" x2="32.5" y1="52.5" y2="103.75"/>
+              </svg>
+            </g>
+          </svg>
+          <svg class="M-wrapper-insert" x="0.0" y="0.0">
+            <defs/>
+            <g class="M-wrapper-transform" transform="rotate(180,32.5,52.5)">
+              <svg class="M" height="105.0" width="65.0">
+                <defs/>
+                <polyline fill="none" points="1.25,103.75 1.25,1.25 32.5,103.75 63.75,1.25 63.75,103.75" stroke="black" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"/>
+              </svg>
+            </g>
+          </svg>
+        </svg>
+      </g>
+    </svg>
+    <svg class="LetterComboGlyph-wrapper-insert" id="color-black__stroke_pct-5_0__aspect_ratio-3_5__letter1-Y__letter2-M-wrapper-insert" x="97.5" y="887.5">
+      <defs/>
+      <g class="LetterComboGlyph-wrapper-transform" id="color-black__stroke_pct-5_0__aspect_ratio-3_5__letter1-Y__letter2-M-wrapper-transform">
+        <svg class="LetterComboGlyph" height="110.0" id="color-black__stroke_pct-5_0__aspect_ratio-3_5__letter1-Y__letter2-M" width="70.0">
+          <defs/>
+          <svg class="Y-wrapper-insert" x="0.0" y="0.0">
+            <defs/>
+            <g class="Y-wrapper-transform">
+              <svg class="Y" height="110.0" width="70.0">
+                <defs/>
+                <polyline fill="none" points="2.5,2.5 35.0,55.0 67.5,2.5" stroke="black" stroke-linecap="round" stroke-linejoin="round" stroke-width="5.0"/>
+                <line fill="none" stroke="black" stroke-linecap="round" stroke-linejoin="round" stroke-width="5.0" x1="35.0" x2="35.0" y1="55.0" y2="107.5"/>
+              </svg>
+            </g>
+          </svg>
+          <svg class="M-wrapper-insert" x="0.0" y="0.0">
+            <defs/>
+            <g class="M-wrapper-transform" transform="rotate(180,35.0,55.0)">
+              <svg class="M" height="110.0" width="70.0">
+                <defs/>
+                <polyline fill="none" points="2.5,107.5 2.5,2.5 35.0,107.5 67.5,2.5 67.5,107.5" stroke="black" stroke-linecap="round" stroke-linejoin="round" stroke-width="5.0"/>
+              </svg>
+            </g>
+          </svg>
+        </svg>
+      </g>
+    </svg>
+    <svg class="LetterComboGlyph-wrapper-insert" id="color-black__stroke_pct-7_5__aspect_ratio-3_5__letter1-Y__letter2-M-wrapper-insert" x="180.0" y="885.0">
+      <defs/>
+      <g class="LetterComboGlyph-wrapper-transform" id="color-black__stroke_pct-7_5__aspect_ratio-3_5__letter1-Y__letter2-M-wrapper-transform">
+        <svg class="LetterComboGlyph" height="115.0" id="color-black__stroke_pct-7_5__aspect_ratio-3_5__letter1-Y__letter2-M" width="75.0">
+          <defs/>
+          <svg class="Y-wrapper-insert" x="0.0" y="0.0">
+            <defs/>
+            <g class="Y-wrapper-transform">
+              <svg class="Y" height="115.0" width="75.0">
+                <defs/>
+                <polyline fill="none" points="3.75,3.75 37.5,57.5 71.25,3.75" stroke="black" stroke-linecap="round" stroke-linejoin="round" stroke-width="7.5"/>
+                <line fill="none" stroke="black" stroke-linecap="round" stroke-linejoin="round" stroke-width="7.5" x1="37.5" x2="37.5" y1="57.5" y2="111.25"/>
+              </svg>
+            </g>
+          </svg>
+          <svg class="M-wrapper-insert" x="0.0" y="0.0">
+            <defs/>
+            <g class="M-wrapper-transform" transform="rotate(180,37.5,57.5)">
+              <svg class="M" height="115.0" width="75.0">
+                <defs/>
+                <polyline fill="none" points="3.75,111.25 3.75,3.75 37.5,111.25 71.25,3.75 71.25,111.25" stroke="black" stroke-linecap="round" stroke-linejoin="round" stroke-width="7.5"/>
+              </svg>
+            </g>
+          </svg>
+        </svg>
+      </g>
+    </svg>
+    <svg class="LetterComboGlyph-wrapper-insert" id="color-black__stroke_pct-2_5__aspect_ratio-3_5__letter1-Y__letter2-Y-wrapper-insert" x="15.0" y="1015.0">
+      <defs/>
+      <g class="LetterComboGlyph-wrapper-transform" id="color-black__stroke_pct-2_5__aspect_ratio-3_5__letter1-Y__letter2-Y-wrapper-transform">
+        <svg class="LetterComboGlyph" height="105.0" id="color-black__stroke_pct-2_5__aspect_ratio-3_5__letter1-Y__letter2-Y" width="65.0">
+          <defs/>
+          <svg class="Y-wrapper-insert" x="0.0" y="0.0">
+            <defs/>
+            <g class="Y-wrapper-transform">
+              <svg class="Y" height="105.0" width="65.0">
+                <defs/>
+                <polyline fill="none" points="1.25,1.25 32.5,52.5 63.75,1.25" stroke="black" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"/>
+                <line fill="none" stroke="black" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" x1="32.5" x2="32.5" y1="52.5" y2="103.75"/>
+              </svg>
+            </g>
+          </svg>
+          <svg class="Y-wrapper-insert" x="0.0" y="0.0">
+            <defs/>
+            <g class="Y-wrapper-transform" transform="rotate(180,32.5,52.5)">
+              <svg class="Y" height="105.0" width="65.0">
+                <defs/>
+                <polyline fill="none" points="1.25,1.25 32.5,52.5 63.75,1.25" stroke="black" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"/>
+                <line fill="none" stroke="black" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" x1="32.5" x2="32.5" y1="52.5" y2="103.75"/>
+              </svg>
+            </g>
+          </svg>
+        </svg>
+      </g>
+    </svg>
+    <svg class="LetterComboGlyph-wrapper-insert" id="color-black__stroke_pct-5_0__aspect_ratio-3_5__letter1-Y__letter2-Y-wrapper-insert" x="97.5" y="1012.5">
+      <defs/>
+      <g class="LetterComboGlyph-wrapper-transform" id="color-black__stroke_pct-5_0__aspect_ratio-3_5__letter1-Y__letter2-Y-wrapper-transform">
+        <svg class="LetterComboGlyph" height="110.0" id="color-black__stroke_pct-5_0__aspect_ratio-3_5__letter1-Y__letter2-Y" width="70.0">
+          <defs/>
+          <svg class="Y-wrapper-insert" x="0.0" y="0.0">
+            <defs/>
+            <g class="Y-wrapper-transform">
+              <svg class="Y" height="110.0" width="70.0">
+                <defs/>
+                <polyline fill="none" points="2.5,2.5 35.0,55.0 67.5,2.5" stroke="black" stroke-linecap="round" stroke-linejoin="round" stroke-width="5.0"/>
+                <line fill="none" stroke="black" stroke-linecap="round" stroke-linejoin="round" stroke-width="5.0" x1="35.0" x2="35.0" y1="55.0" y2="107.5"/>
+              </svg>
+            </g>
+          </svg>
+          <svg class="Y-wrapper-insert" x="0.0" y="0.0">
+            <defs/>
+            <g class="Y-wrapper-transform" transform="rotate(180,35.0,55.0)">
+              <svg class="Y" height="110.0" width="70.0">
+                <defs/>
+                <polyline fill="none" points="2.5,2.5 35.0,55.0 67.5,2.5" stroke="black" stroke-linecap="round" stroke-linejoin="round" stroke-width="5.0"/>
+                <line fill="none" stroke="black" stroke-linecap="round" stroke-linejoin="round" stroke-width="5.0" x1="35.0" x2="35.0" y1="55.0" y2="107.5"/>
+              </svg>
+            </g>
+          </svg>
+        </svg>
+      </g>
+    </svg>
+    <svg class="LetterComboGlyph-wrapper-insert" id="color-black__stroke_pct-7_5__aspect_ratio-3_5__letter1-Y__letter2-Y-wrapper-insert" x="180.0" y="1010.0">
+      <defs/>
+      <g class="LetterComboGlyph-wrapper-transform" id="color-black__stroke_pct-7_5__aspect_ratio-3_5__letter1-Y__letter2-Y-wrapper-transform">
+        <svg class="LetterComboGlyph" height="115.0" id="color-black__stroke_pct-7_5__aspect_ratio-3_5__letter1-Y__letter2-Y" width="75.0">
+          <defs/>
+          <svg class="Y-wrapper-insert" x="0.0" y="0.0">
+            <defs/>
+            <g class="Y-wrapper-transform">
+              <svg class="Y" height="115.0" width="75.0">
+                <defs/>
+                <polyline fill="none" points="3.75,3.75 37.5,57.5 71.25,3.75" stroke="black" stroke-linecap="round" stroke-linejoin="round" stroke-width="7.5"/>
+                <line fill="none" stroke="black" stroke-linecap="round" stroke-linejoin="round" stroke-width="7.5" x1="37.5" x2="37.5" y1="57.5" y2="111.25"/>
+              </svg>
+            </g>
+          </svg>
+          <svg class="Y-wrapper-insert" x="0.0" y="0.0">
+            <defs/>
+            <g class="Y-wrapper-transform" transform="rotate(180,37.5,57.5)">
+              <svg class="Y" height="115.0" width="75.0">
+                <defs/>
+                <polyline fill="none" points="3.75,3.75 37.5,57.5 71.25,3.75" stroke="black" stroke-linecap="round" stroke-linejoin="round" stroke-width="7.5"/>
+                <line fill="none" stroke="black" stroke-linecap="round" stroke-linejoin="round" stroke-width="7.5" x1="37.5" x2="37.5" y1="57.5" y2="111.25"/>
+              </svg>
+            </g>
+          </svg>
+        </svg>
+      </g>
+    </svg>
+  </svg>
+</svg>
