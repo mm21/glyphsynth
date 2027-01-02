@@ -39,7 +39,7 @@ homepage = "https://github.com/mm21/glyphsynth"
 
 [dependency-groups]
 dev = [
-  "pyprojkit[all]>=0.11.0,<0.12.0"
+  "pyprojkit[all]>=0.11.1,<0.12.0"
 ]
 
 [build-system]
