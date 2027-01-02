@@ -220,6 +220,29 @@ def test_script_import_error(tmp_path: Path):
     assert "No module named 'missing_dependency'" in result.stderr
 
 
+@mark.parametrize(
+    ("code", "message"),
+    [
+        ("import missing_dependency", "No module named 'missing_dependency'"),
+        ("from pathlib import missing_name", "cannot import name 'missing_name'"),
+    ],
+)
+def test_import_error_in_package(
+    tmp_path: Path, module_path: Path, code: str, message: str
+):
+    """
+    Raise the original error if a module within a package fails to import something,
+    rather than one about the package not having the module.
+    """
+    package = module_path / "my_package"
+    package.mkdir()
+    (package / "__init__.py").touch()
+    (package / "drawings.py").write_text(code)
+
+    with raises(ImportError, match=message):
+        export_drawings("my_package.drawings", tmp_path / "out")
+
+
 def _run_script(cwd: Path, fqcn: str, **env: str) -> subprocess.CompletedProcess[str]:
     base_env = {k: v for k, v in os.environ.items() if not k.startswith("PYTHON")}
     return subprocess.run(
