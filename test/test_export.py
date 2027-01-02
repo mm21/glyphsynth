@@ -3,9 +3,12 @@ Test export functionality, both programmatically and via the CLI.
 """
 
 import importlib
+import os
 import runpy
 import shutil
+import subprocess
 import sys
+import sysconfig
 from collections.abc import Generator
 from pathlib import Path
 
@@ -27,6 +30,12 @@ basic_list = [BasicDrawing, BasicDrawing(drawing_id="instance"), lambda: basic_s
 invalid_spec = 123
 
 MODULE = __name__
+
+_MY_DRAWINGS = """
+from glyphsynth import Drawing
+
+blue_square = Drawing(drawing_id="blue-square", size=(100, 100))
+"""
 
 
 @fixture
@@ -137,6 +146,7 @@ def test_cli_entry_points(tmp_path: Path, monkeypatch: MonkeyPatch):
     Run the CLI as done by its script, and as a module.
     """
     args = ["glyphsynth-export", "test.glyphs.BasicDrawing"]
+    monkeypatch.setattr(sys, "path", [*sys.path])
 
     monkeypatch.setattr(sys, "argv", [*args, str(tmp_path / "script"), "--svg"])
     with raises(SystemExit) as exc_info:
@@ -152,6 +162,106 @@ def test_cli_entry_points(tmp_path: Path, monkeypatch: MonkeyPatch):
         "script/BasicDrawing.svg",
         "module/BasicDrawing.svg",
     }
+
+
+def test_cli_current_dir(module_path: Path, monkeypatch: MonkeyPatch):
+    """
+    Find a module in the current directory before those elsewhere.
+    """
+    other = module_path / "other"
+    other.mkdir()
+    (other / "my_drawings.py").touch()
+    (module_path / "my_drawings.py").write_text(_MY_DRAWINGS)
+
+    path = [p for p in sys.path if p != str(module_path)]
+    monkeypatch.setattr(sys, "path", [str(other), *path])
+    monkeypatch.setattr(
+        sys, "argv", ["glyphsynth-export", "my_drawings.blue_square", "out", "--svg"]
+    )
+    monkeypatch.chdir(module_path)
+
+    with raises(SystemExit) as exc_info:
+        cli.run()
+    assert exc_info.value.code == 0
+    assert sys.path[0] == str(module_path)
+    assert _get_files(module_path / "out") == {"blue-square.svg"}
+
+
+def test_script(tmp_path: Path):
+    """
+    Run the installed script from a directory containing the module to export.
+    """
+    (tmp_path / "my_drawings.py").write_text(_MY_DRAWINGS)
+
+    result = _run_script(tmp_path, "my_drawings.blue_square")
+    assert result.returncode == 0, result.stderr
+    assert _get_files(tmp_path / "out") == {"blue-square.svg"}
+
+
+def test_script_safe_path(tmp_path: Path):
+    """
+    Leave out the current directory if disabled by the user, like `python -m`.
+    """
+    (tmp_path / "my_drawings.py").write_text(_MY_DRAWINGS)
+
+    result = _run_script(tmp_path, "my_drawings.blue_square", PYTHONSAFEPATH="1")
+    assert result.returncode != 0
+    assert "No module named 'my_drawings'" in result.stderr
+
+
+def test_script_import_error(tmp_path: Path):
+    """
+    Show the error from a module which exists but fails to import something else.
+    """
+    (tmp_path / "my_drawings.py").write_text("import missing_dependency")
+
+    result = _run_script(tmp_path, "my_drawings.blue_square")
+    assert result.returncode != 0
+    assert "No module named 'missing_dependency'" in result.stderr
+
+
+@mark.parametrize(
+    ("code", "message"),
+    [
+        ("import missing_dependency", "No module named 'missing_dependency'"),
+        ("from pathlib import missing_name", "cannot import name 'missing_name'"),
+    ],
+)
+def test_import_error_in_package(
+    tmp_path: Path, module_path: Path, code: str, message: str
+):
+    """
+    Raise the original error if a module within a package fails to import something,
+    rather than one about the package not having the module.
+    """
+    package = module_path / "my_package"
+    package.mkdir()
+    (package / "__init__.py").touch()
+    (package / "drawings.py").write_text(code)
+
+    with raises(ImportError, match=message):
+        export_drawings("my_package.drawings", tmp_path / "out")
+
+
+def _run_script(cwd: Path, fqcn: str, **env: str) -> subprocess.CompletedProcess[str]:
+    # leave out variables which affect imports or force colors in the output
+    base_env = {
+        k: v
+        for k, v in os.environ.items()
+        if not k.startswith("PYTHON") and k not in ("FORCE_COLOR", "GITHUB_ACTIONS")
+    }
+    return subprocess.run(
+        [
+            Path(sysconfig.get_path("scripts")) / "glyphsynth-export",
+            fqcn,
+            "out",
+            "--svg",
+        ],
+        cwd=cwd,
+        env=base_env | {"COLUMNS": "200"} | env,
+        capture_output=True,
+        text=True,
+    )
 
 
 def _get_files(path: Path) -> set[str]:

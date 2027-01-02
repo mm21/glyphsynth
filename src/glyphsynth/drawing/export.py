@@ -143,6 +143,15 @@ def _import_drawing_specs(fqcn: str) -> list[DrawingSpecType]:
         # attempt to import module
         module = importlib.import_module(fqcn)
     except ImportError as e:
+        # if a module was found but failed to import something else, raise that error
+        # rather than attempting to get it as an object
+        if not (
+            isinstance(e, ModuleNotFoundError)
+            and e.name is not None
+            and f"{fqcn}.".startswith(f"{e.name}.")
+        ):
+            logging.error(f"Failed to import object: {fqcn}")
+            raise
         import_excep = e
 
     if module is None and "." in fqcn:

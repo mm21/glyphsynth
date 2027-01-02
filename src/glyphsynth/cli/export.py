@@ -1,4 +1,6 @@
 import logging
+import os
+import sys
 from pathlib import Path
 
 import rich.traceback
@@ -64,6 +66,11 @@ def export(
 
 
 def run():
+    # find modules in the current directory first, like `python -m`: when run as an
+    # installed script, sys.path has the script's directory instead
+    if not sys.flags.safe_path:
+        sys.path.insert(0, os.getcwd())
+
     app()
 
 
