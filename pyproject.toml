@@ -34,6 +34,7 @@ version = "0.8.3"
 glyphsynth-export = "glyphsynth.cli.export:run"
 
 [project.urls]
+Documentation = "https://mm21.github.io/glyphsynth/"  # pyprojkit-managed
 homepage = "https://github.com/mm21/glyphsynth"
 
 [dependency-groups]

@@ -1,12 +1,14 @@
 from dataclasses import replace
 
 from pyprojkit import (
+    DocsWorkflowConfig,
     GitHubConfig,
     PreflightWorkflowConfig,
     ProjectConfig,
     PythonVersions,
     ReleaseWorkflowConfig,
     RequiresPython,
+    SphinxConfig,
     TestConfig,
     create_recommended_tools,
 )
@@ -20,6 +22,7 @@ config = ProjectConfig(
         create_recommended_tools(),
         # tests write to fixed paths in test/__out__
         test=replace(TestConfig.create_recommended(), parallel_safe=False),
+        sphinx=SphinxConfig.create_recommended(),
     ),
     typed=True,
     python_version_file=True,
@@ -30,6 +33,7 @@ config = ProjectConfig(
         apt_packages=("librsvg2-bin",),
         preflight_workflow=PreflightWorkflowConfig(),
         release_workflow=ReleaseWorkflowConfig(),
+        docs_workflow=DocsWorkflowConfig(),
     ),
     process_readme=True,
 )
