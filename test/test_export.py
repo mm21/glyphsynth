@@ -244,7 +244,12 @@ def test_import_error_in_package(
 
 
 def _run_script(cwd: Path, fqcn: str, **env: str) -> subprocess.CompletedProcess[str]:
-    base_env = {k: v for k, v in os.environ.items() if not k.startswith("PYTHON")}
+    # leave out variables which affect imports or force colors in the output
+    base_env = {
+        k: v
+        for k, v in os.environ.items()
+        if not k.startswith("PYTHON") and k not in ("FORCE_COLOR", "GITHUB_ACTIONS")
+    }
     return subprocess.run(
         [
             Path(sysconfig.get_path("scripts")) / "glyphsynth-export",
